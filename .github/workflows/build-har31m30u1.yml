@@ -1,0 +1,104 @@
+name: Build Haier HAR-31M30U1
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/**'
+      - 'config/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: har31m30u1-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout config repo
+        uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/share/powershell /opt/az /opt/microsoft || true
+          docker system prune -af --volumes || true
+          sudo apt-get autoremove --purge -y || true
+          sudo apt-get clean || true
+          df -hT
+
+      - name: Clone wrt_release build scripts
+        run: git clone --depth 1 https://github.com/dqsq2e2/wrt_release.git wrt_release
+
+      - name: Install device profile and model name
+        run: |
+          cp config/HAR-31M30U1.ini wrt_release/wrt_core/compilecfg/HAR-31M30U1.ini
+          cp config/HAR-31M30U1.config wrt_release/wrt_core/deconfig/HAR-31M30U1.config
+          cat >> wrt_release/wrt_core/modules/target_fixes.sh <<'EOF'
+
+          set_haier_device_name() {
+            local dts
+            dts=$(find "$BUILD_DIR/target/linux/mediatek/dts" -type f -name '*konka*komi*a31*.dts*' | head -n1)
+            if [[ -z "$dts" ]]; then
+              echo "WARNING: Konka KOMI A31 DTS not found; model rename skipped" >&2
+              return 0
+            fi
+            sed -i 's/model = "[^"]*"/model = "Haier HAR-31M30U1"/' "$dts"
+            grep -q 'model = "Haier HAR-31M30U1"' "$dts" || { echo "ERROR: failed to rename device model" >&2; return 1; }
+            echo "Device model set to Haier HAR-31M30U1: $dts"
+          }
+          EOF
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('wrt_release/wrt_core/update.sh')
+          s = p.read_text()
+          old = "    fix_kconfig_recursive_dependency\n}"
+          new = "    fix_kconfig_recursive_dependency\n    set_haier_device_name\n}"
+          if "set_haier_device_name" not in s:
+              if old not in s:
+                  raise SystemExit("insertion point not found in update.sh")
+              p.write_text(s.replace(old, new, 1))
+          print("Device rename hook installed")
+          PY
+          chmod +x wrt_release/build.sh wrt_release/wrt_core/*.sh wrt_release/wrt_core/modules/*.sh
+
+      - name: Setup build environment
+        run: sudo bash wrt_release/wrt_core/setup_ci_environment.sh
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Pre-clone upstream source
+        run: cd wrt_release && ./wrt_core/pre_clone_action.sh HAR-31M30U1
+
+      - name: Build firmware
+        run: cd wrt_release && ./build.sh HAR-31M30U1
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HAR-31M30U1_firmware
+          path: wrt_release/firmware/*
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: HAR-31M30U1_${{ github.run_number }}_${{ github.run_id }}
+          name: 海尔 HAR-31M30U1 ImmortalWrt
+          body: |
+            设备: 海尔 HAR-31M30U1 (MT7981, SPI-NAND)
+            硬件 Profile: konka_komi-a31
+            系统显示型号: Haier HAR-31M30U1
+            源码: VIKINGYFY/immortalwrt (owrt)
+            登录地址: 192.168.1.1
+            WiFi 密码: 12345678
+          files: wrt_release/firmware/*
+          fail_on_unmatched_files: true
