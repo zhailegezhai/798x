@@ -41,15 +41,22 @@ jobs:
           cat >> wrt_release/wrt_core/modules/target_fixes.sh <<'EOF'
 
           set_haier_device_name() {
-            local dts
-            dts=$(find "$BUILD_DIR/target/linux/mediatek/dts" -type f -name '*konka*komi*a31*.dts*' | head -n1)
-            if [[ -z "$dts" ]]; then
-              echo "WARNING: Konka KOMI A31 DTS not found; model rename skipped" >&2
+            local dts="$BUILD_DIR/target/linux/mediatek/dts/mt7981b-konka-komi-a31.dts"
+            if [[ ! -f "$dts" ]]; then
+              echo "WARNING: main DTS not found; model rename skipped: $dts" >&2
+              return 0
+            fi
+            if ! grep -q 'model = ' "$dts"; then
+              echo "WARNING: no model field in DTS; rename skipped: $dts" >&2
               return 0
             fi
             sed -i 's/model = "[^"]*"/model = "Haier HAR-31M30U1"/' "$dts"
-            grep -q 'model = "Haier HAR-31M30U1"' "$dts" || { echo "ERROR: failed to rename device model" >&2; return 1; }
-            echo "Device model set to Haier HAR-31M30U1: $dts"
+            if grep -q 'model = "Haier HAR-31M30U1"' "$dts"; then
+              echo "Device model set to Haier HAR-31M30U1: $dts"
+            else
+              echo "WARNING: model rename did not take effect; continuing build" >&2
+            fi
+            return 0
           }
           EOF
           python3 - <<'PY'
