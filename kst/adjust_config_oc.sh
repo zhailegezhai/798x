@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # KST-WF3000A OpenClash 版：保留 openclash，去掉 passwall
-set -euo pipefail
+set -eu
 CFG="${1:-.config}"
 echo "=== KST config adjust (OpenClash edition): $CFG ==="
 
