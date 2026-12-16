@@ -62,6 +62,18 @@ jobs:
               p.write_text(s.replace(old, new, 1))
           print("KST device injection hook installed")
           PY
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('wrt_release/build.sh')
+          s = p.read_text()
+          old = 'verify_expected_kernel_version "$EXPECTED_KERNEL" "$target_makefile"\nmake defconfig'
+          new = 'verify_expected_kernel_version "$EXPECTED_KERNEL" "$target_makefile"\nbash "$GITHUB_WORKSPACE/kst/adjust_config.sh" "$BASE_PATH/../$BUILD_DIR/.config"\nmake defconfig'
+          if "adjust_config.sh" not in s:
+              if old not in s:
+                  raise SystemExit("insertion point not found in build.sh")
+              p.write_text(s.replace(old, new, 1))
+          print("KST config adjust hook installed")
+          PY
           chmod +x wrt_release/build.sh wrt_release/wrt_core/*.sh wrt_release/wrt_core/modules/*.sh kst/*.sh
 
       - name: Setup build environment
