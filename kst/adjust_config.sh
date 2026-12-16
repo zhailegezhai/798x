@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 在 make defconfig 前强制调整 KST-WF3000A 的 .config
 # 关闭指定的大插件，加入 passwall，确保镜像塞进 114MB ubi
-set -euo pipefail
+set -eu
 CFG="${1:-.config}"
 
 echo "=== KST config adjust: $CFG ==="
