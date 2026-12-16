@@ -1,0 +1,103 @@
+name: Build KST WF3000A
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/**'
+      - 'config/**'
+      - 'kst/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kst-wf3000a-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout config repo
+        uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/share/powershell /opt/az /opt/microsoft || true
+          docker system prune -af --volumes || true
+          sudo apt-get autoremove --purge -y || true
+          sudo apt-get clean || true
+          df -hT
+
+      - name: Clone wrt_release build scripts
+        run: git clone --depth 1 https://github.com/dqsq2e2/wrt_release.git wrt_release
+
+      - name: Install device profile and DTS injection
+        run: |
+          cp config/KST-WF3000A.ini wrt_release/wrt_core/compilecfg/KST-WF3000A.ini
+          cp config/KST-WF3000A.config wrt_release/wrt_core/deconfig/KST-WF3000A.config
+          cat >> wrt_release/wrt_core/modules/target_fixes.sh <<'EOF'
+
+          inject_kst_device() {
+            local patchdir="$GITHUB_WORKSPACE/kst"
+            if [[ ! -f "$patchdir/mt7981b-kst-wf3000a.dts" ]]; then
+              echo "ERROR: KST DTS patches not found at $patchdir" >&2
+              return 1
+            fi
+            bash "$patchdir/inject_device.sh" "$BUILD_DIR" "$patchdir"
+          }
+          EOF
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('wrt_release/wrt_core/update.sh')
+          s = p.read_text()
+          old = "    fix_kconfig_recursive_dependency\n}"
+          new = "    fix_kconfig_recursive_dependency\n    inject_kst_device\n}"
+          if "inject_kst_device" not in s:
+              if old not in s:
+                  raise SystemExit("insertion point not found in update.sh")
+              p.write_text(s.replace(old, new, 1))
+          print("KST device injection hook installed")
+          PY
+          chmod +x wrt_release/build.sh wrt_release/wrt_core/*.sh wrt_release/wrt_core/modules/*.sh kst/*.sh
+
+      - name: Setup build environment
+        run: sudo bash wrt_release/wrt_core/setup_ci_environment.sh
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Pre-clone upstream source
+        run: cd wrt_release && ./wrt_core/pre_clone_action.sh KST-WF3000A
+
+      - name: Build firmware
+        run: cd wrt_release && ./build.sh KST-WF3000A
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KST-WF3000A_firmware
+          path: wrt_release/firmware/*
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: KST-WF3000A_${{ github.run_number }}_${{ github.run_id }}
+          name: 天星思元 KST-WF3000A ImmortalWrt
+          body: |
+            设备: 天星思元 KST-WF3000A (MT7981B, SPI-NAND 128MB/NMBM, 256MB DDR3)
+            硬件 Profile: kst_wf3000a (注入 DTS)
+            分区布局: 原厂 128MB，ubi 114MB (0x580000, 0x7200000)
+            需配套 114M 大分区 uboot，刷错布局会变砖
+            源码: VIKINGYFY/immortalwrt (owrt, 内核 6.18, 开源 mt76)
+            登录地址: 192.168.1.1
+            WiFi 密码: 12345678
+          files: wrt_release/firmware/*
+          fail_on_unmatched_files: true
