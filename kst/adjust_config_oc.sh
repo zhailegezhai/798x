@@ -14,7 +14,6 @@ DISABLE=(
   luci-app-tingreader luci-i18n-tingreader-zh-cn
   luci-app-ttyd luci-i18n-ttyd-zh-cn
   luci-app-wolultra luci-i18n-wolultra-zh-cn
-  luci-app-mini-diskmanager luci-i18n-mini-diskmanager-zh-cn
   luci-app-passwall luci-i18n-passwall-zh-cn
 )
 
