@@ -49,6 +49,18 @@ jobs:
             fi
             bash "$patchdir/inject_device.sh" "$BUILD_DIR" "$patchdir"
           }
+
+          fix_kst_ssr_gcc15() {
+            local f="$BUILD_DIR/custom_feed/shadowsocksr-libev/src/server/check.c"
+            if [[ ! -f "$f" ]]; then
+              echo "shadowsocksr-libev check.c not found; skip GCC15 patch"
+              return 0
+            fi
+            if grep -q 'signal(SIGALRM, alarm_func)' "$f"; then
+              sed -i 's/signal(SIGALRM, alarm_func);/signal(SIGALRM, (void (*)(int))alarm_func);/' "$f"
+              echo "Patched shadowsocksr-libev check.c for GCC15"
+            fi
+          }
           EOF
           python3 - <<'PY'
           from pathlib import Path
@@ -61,6 +73,18 @@ jobs:
                   raise SystemExit("insertion point not found in update.sh")
               p.write_text(s.replace(old, new, 1))
           print("KST device injection hook installed")
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('wrt_release/wrt_core/update.sh')
+          s = p.read_text()
+          old = "    apply_custom_feed_patches\n    # apply_hash_fixes\n}"
+          new = "    apply_custom_feed_patches\n    # apply_hash_fixes\n    fix_kst_ssr_gcc15\n}"
+          if "fix_kst_ssr_gcc15" not in s:
+              if old not in s:
+                  raise SystemExit("post-install insertion point not found in update.sh")
+              p.write_text(s.replace(old, new, 1))
+          print("KST SSR GCC15 fix hook installed")
           PY
           python3 - <<'PY'
           from pathlib import Path
