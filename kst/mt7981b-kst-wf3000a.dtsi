@@ -15,6 +15,7 @@
 
 / {
 	aliases {
+		label-mac-device = &gmac0;
 		led-boot = &status_red_led;
 		led-failsafe = &status_red_led;
 		led-running = &status_green_led;
@@ -78,7 +79,7 @@
 		reg = <0>;
 		phy-mode = "2500base-x";
 
-		nvmem-cells = <&macaddr_factory_2a 0>;
+		nvmem-cells = <&macaddr_factory_4 0>;
 		nvmem-cell-names = "mac-address";
 
 		fixed-link {
@@ -165,21 +166,10 @@
 						reg = <0x0 0x1000>;
 					};
 
-					macaddr_factory_a: macaddr@a {
+					/* 0x04: 2.4G MAC base, 0x0a: 5G MAC */
+					macaddr_factory_4: macaddr@4 {
 						compatible = "mac-base";
-						reg = <0xa 0x6>;
-						#nvmem-cell-cells = <1>;
-					};
-
-					macaddr_factory_24: macaddr@24 {
-						compatible = "mac-base";
-						reg = <0x24 0x6>;
-						#nvmem-cell-cells = <1>;
-					};
-
-					macaddr_factory_2a: macaddr@2a {
-						compatible = "mac-base";
-						reg = <0x2a 0x6>;
+						reg = <0x4 0x6>;
 						#nvmem-cell-cells = <1>;
 					};
 				};
@@ -199,27 +189,25 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 
+		/* 左到右: lan1 lan2 lan3 wan (厂商 DTS: port0..3) */
 		port@0 {
 			reg = <0>;
 			label = "lan1";
 		};
 
+		port@1 {
+			reg = <1>;
+			label = "lan2";
+		};
+
 		port@2 {
 			reg = <2>;
-			label = "lan2";
+			label = "lan3";
 		};
 
 		port@3 {
 			reg = <3>;
-			label = "lan3";
-		};
-
-		port@4 {
-			reg = <4>;
 			label = "wan";
-
-			nvmem-cells = <&macaddr_factory_24 0>;
-			nvmem-cell-names = "mac-address";
 		};
 
 		port@6 {
@@ -251,9 +239,15 @@
 	nvmem-cell-names = "eeprom";
 	status = "okay";
 
+	band@0 {
+		reg = <0>;
+		nvmem-cells = <&macaddr_factory_4 0>;
+		nvmem-cell-names = "mac-address";
+	};
+
 	band@1 {
 		reg = <1>;
-		nvmem-cells = <&macaddr_factory_2a 1>;
+		nvmem-cells = <&macaddr_factory_4 1>;
 		nvmem-cell-names = "mac-address";
 	};
 };
