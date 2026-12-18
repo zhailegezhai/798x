@@ -177,6 +177,38 @@ if os.path.exists(fh):
     else:
         print("[6/6] fwxd/src/fwx_common.h 无需修复")
 
+# fwxd 的 fwx_common.h 只包含了 stdio/stdlib/string/stdint，但自身与各 .c 使用了
+# access()/F_OK、strncasecmp()、stat()、localtime()、strdup() 等 POSIX 接口；
+# 在 musl + -Werror=implicit-function-declaration 下会按编译顺序逐个报错。
+# 在公共头中一次性补齐所需的标准/POSIX 头文件。
+if os.path.exists(fh):
+    s = open(fh, encoding="utf-8").read()
+    if "#include <unistd.h>" not in s:
+        old = "#include <stdint.h>\n"
+        add = (
+            "#include <stdint.h>\n"
+            "#include <stdbool.h>\n"
+            "#include <stdarg.h>\n"
+            "#include <limits.h>\n"
+            "#include <unistd.h>\n"
+            "#include <fcntl.h>\n"
+            "#include <errno.h>\n"
+            "#include <ctype.h>\n"
+            "#include <strings.h>\n"
+            "#include <time.h>\n"
+            "#include <dirent.h>\n"
+            "#include <sys/types.h>\n"
+            "#include <sys/stat.h>\n"
+            "#include <sys/time.h>\n"
+        )
+        if old not in s:
+            raise SystemExit("ERROR: fwx_common.h 未找到 #include <stdint.h>")
+        s = s.replace(old, add, 1)
+        open(fh, "w", encoding="utf-8", newline="\n").write(s)
+        print("[8/8] fwx_common.h: 补齐 unistd/strings/stat/time 等标准头文件")
+    else:
+        print("[8/8] fwx_common.h 头文件已补齐")
+
 # FanchMWRT 源码中部分中文注释在生成时被截断（UTF-8 残字节 + '?'），
 # 把紧随其后的代码并进了 // 注释，或吞掉字符串结束引号，导致 musl/GCC 13 编译失败。
 # 下面按字节精确修复，恢复换行与字符串引号。
