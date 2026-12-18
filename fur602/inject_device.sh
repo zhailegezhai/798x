@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+# 向 FanchMWRT (OpenWrt 24.10.4) 源码树注入 HONOR FUR-602/603 设备支持
+# 用法: bash inject_device.sh <fanchmwrt 源码目录>
+set -euo pipefail
+
+SRC="${1:-$PWD}"
+PATCH_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+DTS_SRC="$PATCH_DIR/mt7981b-honor-fur-602.dts"
+DTS_DIR="$SRC/target/linux/mediatek/dts"
+IMAGE_MK="$SRC/target/linux/mediatek/image/filogic.mk"
+NETWORK_FILE="$SRC/target/linux/mediatek/filogic/base-files/etc/board.d/02_network"
+ENVTOOLS_FILE="$SRC/package/boot/uboot-envtools/files/mediatek_filogic"
+
+for f in "$IMAGE_MK" "$NETWORK_FILE" "$ENVTOOLS_FILE"; do
+  if [ ! -f "$f" ]; then
+    echo "ERROR: 未找到文件: $f（源码目录是否正确？）" >&2
+    exit 1
+  fi
+done
+if [ ! -d "$DTS_DIR" ]; then
+  echo "ERROR: 未找到 DTS 目录: $DTS_DIR" >&2
+  exit 1
+fi
+
+install -m 0644 "$DTS_SRC" "$DTS_DIR/mt7981b-honor-fur-602.dts"
+echo "[1/4] 已复制 DTS: $DTS_DIR/mt7981b-honor-fur-602.dts"
+
+python3 - "$IMAGE_MK" "$NETWORK_FILE" "$ENVTOOLS_FILE" <<'PY'
+import sys
+
+img, net, env = sys.argv[1:4]
+
+# ---------- 1. target/linux/mediatek/image/filogic.mk ----------
+s = open(img, encoding="utf-8").read()
+if "define Device/honor_fur-602" not in s:
+    block = """define Device/honor_fur-602
+  DEVICE_VENDOR := HONOR
+  DEVICE_MODEL := FUR-602/603
+  DEVICE_VARIANT := (expand 114M layout)
+  DEVICE_DTS := mt7981b-honor-fur-602
+  DEVICE_DTS_DIR := ../dts
+  SUPPORTED_DEVICES += honor,fur-602
+  DEVICE_PACKAGES := kmod-mt7915e kmod-mt7981-firmware mt7981-wo-firmware uboot-envtools
+  UBINIZE_OPTS := -E 5
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  IMAGE_SIZE := 116736k
+  KERNEL_IN_UBI := 1
+  IMAGES += factory.bin
+  IMAGE/factory.bin := append-ubi | check-size $$$$(IMAGE_SIZE)
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+endef
+TARGET_DEVICES += honor_fur-602
+
+"""
+    anchor = "define Device/hiveton_h5000m"
+    if anchor in s:
+        s = s.replace(anchor, block + anchor, 1)
+    else:
+        s = s.rstrip("\n") + "\n\n" + block
+    open(img, "w", encoding="utf-8", newline="\n").write(s)
+    print("[2/4] 已写入 filogic.mk 设备定义: honor_fur-602")
+else:
+    print("[2/4] filogic.mk 已包含 honor_fur-602，跳过")
+
+# ---------- 2. base-files/etc/board.d/02_network ----------
+s = open(net, encoding="utf-8").read()
+changed = False
+if "honor,fur-602|" not in s:
+    old = "\tconfiabits,mt7981|\\\n\tcudy,wr3000-v1|\\\n"
+    new = "\tconfiabits,mt7981|\\\n\thonor,fur-602|\\\n\tcudy,wr3000-v1|\\\n"
+    if old not in s:
+        raise SystemExit("ERROR: 02_network 中未找到接口分组插入点")
+    s = s.replace(old, new, 1)
+    changed = True
+
+if "honor,fur-602*)" not in s:
+    old = "\tyuncore,ax835)\n\t\tlabel_mac=$(mtd_get_mac_binary \"Factory\" 0x4)\n"
+    new = (
+        "\thonor,fur-602*)\n"
+        "\t\twan_mac=$(mtd_get_mac_binary Factory 0x24)\n"
+        "\t\tlan_mac=$(mtd_get_mac_binary Factory 0x2a)\n"
+        "\t\tlabel_mac=$lan_mac\n"
+        "\t\t;;\n"
+        + old
+    )
+    if old not in s:
+        raise SystemExit("ERROR: 02_network 中未找到 mediatek_setup_macs 插入点")
+    s = s.replace(old, new, 1)
+    changed = True
+
+if changed:
+    open(net, "w", encoding="utf-8", newline="\n").write(s)
+    print("[3/4] 已写入 02_network: 网口映射(lan1 lan2 lan3 + wan) 与 Factory MAC 读取")
+else:
+    print("[3/4] 02_network 已包含 honor,fur-602，跳过")
+
+# ---------- 3. uboot-envtools ----------
+s = open(env, encoding="utf-8").read()
+if "honor,fur-602" not in s:
+    anchor = "comfast,cf-e393ax)\n"
+    block = (
+        "honor,fur-602*)\n"
+        "\tubootenv_add_uci_config \"/dev/mtd1\" \"0x0\" \"0x20000\" \"0x20000\" \"1\"\n"
+        "\t;;\n"
+    )
+    if anchor not in s:
+        raise SystemExit("ERROR: uboot-envtools 中未找到插入点")
+    s = s.replace(anchor, block + anchor, 1)
+    open(env, "w", encoding="utf-8", newline="\n").write(s)
+    print("[4/4] 已写入 uboot-envtools: /dev/mtd1 env 0x20000, 单副本")
+else:
+    print("[4/4] uboot-envtools 已包含 honor,fur-602，跳过")
+PY
+
+echo "HONOR FUR-602/603 设备注入完成。"
