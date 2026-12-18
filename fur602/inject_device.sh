@@ -26,10 +26,10 @@ fi
 install -m 0644 "$DTS_SRC" "$DTS_DIR/mt7981b-honor-fur-602.dts"
 echo "[1/4] 已复制 DTS: $DTS_DIR/mt7981b-honor-fur-602.dts"
 
-python3 - "$IMAGE_MK" "$NETWORK_FILE" "$ENVTOOLS_FILE" <<'PY'
-import sys
+python3 - "$IMAGE_MK" "$NETWORK_FILE" "$ENVTOOLS_FILE" "$SRC" <<'PY'
+import sys, os
 
-img, net, env = sys.argv[1:4]
+img, net, env, src = sys.argv[1:5]
 
 # ---------- 1. target/linux/mediatek/image/filogic.mk ----------
 s = open(img, encoding="utf-8").read()
@@ -112,6 +112,33 @@ if "honor,fur-602" not in s:
     print("[4/4] 已写入 uboot-envtools: /dev/mtd1 env 0x20000, 单副本")
 else:
     print("[4/4] uboot-envtools 已包含 honor,fur-602，跳过")
+
+# ---------- 4. fcm 包在 OpenWrt 24.10 上的构建适配 ----------
+# /var 在 root-mediatek 镜像根中是 -> /tmp 的符号链接，向 $(1)/var 下安装目录会导致
+# "cp: cannot overwrite non-directory .../var with directory" 打包失败。
+# fwx-audit 运行时会自行 mkdir -p /var/log/fwx，因此直接去掉该安装行。
+fa = os.path.join(src, "package/fcm/fwx-audit/Makefile")
+if os.path.exists(fa):
+    s = open(fa, encoding="utf-8").read()
+    if "$(INSTALL_DIR) $(1)/var/log/fwx" in s:
+        s = "\n".join(line for line in s.splitlines()
+                      if "$(INSTALL_DIR) $(1)/var/log/fwx" not in line) + "\n"
+        open(fa, "w", encoding="utf-8", newline="\n").write(s)
+        print("[5/5] 已修复 fwx-audit Makefile: 移除 /var/log/fwx 安装行")
+    else:
+        print("[5/5] fwx-audit Makefile 无需修复")
+
+# 24.10 内核已内建 CONFIG_VLAN_8021Q=y，不存在 kmod-8021q 软件包；
+# 依赖名无效会导致 fwx-vlan 被跳过/缺依赖，移除该无效依赖。
+fv = os.path.join(src, "package/fcm/fwx-vlan/Makefile")
+if os.path.exists(fv):
+    s = open(fv, encoding="utf-8").read()
+    if "+kmod-8021q " in s:
+        s = s.replace("+kmod-8021q ", "", 1)
+        open(fv, "w", encoding="utf-8", newline="\n").write(s)
+        print("[5/5] 已修复 fwx-vlan Makefile: 移除无效依赖 kmod-8021q")
+    else:
+        print("[5/5] fwx-vlan Makefile 无需修复")
 PY
 
 echo "HONOR FUR-602/603 设备注入完成。"
