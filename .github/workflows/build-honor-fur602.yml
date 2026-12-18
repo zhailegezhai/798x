@@ -205,3 +205,19 @@ jobs:
           git add -A
           git commit -qm "build log run ${{ github.run_number }}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/fur602-logs
+
+      - name: Save ccache
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: openwrt/.ccache
+          key: fur602-ccache-fanchmwrt-24.10.4-${{ github.run_id }}
+
+      - name: Save downloaded sources
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: openwrt/dl
+          key: fur602-dl-fanchmwrt-24.10.4-${{ github.run_id }}

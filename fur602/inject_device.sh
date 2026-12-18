@@ -176,6 +176,41 @@ if os.path.exists(fh):
         print("[6/6] 已修复 fwxd/src/fwx_common.h: 解除 LOG_* 宏冲突")
     else:
         print("[6/6] fwxd/src/fwx_common.h 无需修复")
+
+# FanchMWRT 源码中部分中文注释在生成时被截断（UTF-8 残字节 + '?'），
+# 把紧随其后的代码并进了 // 注释，或吞掉字符串结束引号，导致 musl/GCC 13 编译失败。
+# 下面按字节精确修复，恢复换行与字符串引号。
+import re
+
+# fwx_ubus.c: "// 注释<残字节>?   <代码>" -> 补回换行（块注释内同样安全）
+ub = os.path.join(src, "package/fcm/fwxd/src/fwx_ubus.c")
+b = open(ub, "rb").read()
+n = b.count(b"\xef\xbf\xbd?")
+if n:
+    b = b.replace(b"\xef\xbf\xbd?", b"\xef\xbf\xbd\n")
+    open(ub, "wb").write(b)
+print(f"[7/7] fwx_ubus.c: 修复 {n} 处被注释吞掉的换行")
+
+# fwx_system.c: "// 默认值为0（light<残字节>?    <代码>" -> 补回全角右括号与换行
+sy = os.path.join(src, "package/fcm/fwxd/src/fwx_system.c")
+b = open(sy, "rb").read()
+n = b.count(b"\xef\xbc?    ")
+if n:
+    b = b.replace(b"\xef\xbc?    ", b"\xef\xbc\x89\n    ")
+    open(sy, "wb").write(b)
+print(f"[7/7] fwx_system.c: 修复 {n} 处被注释吞掉的语句")
+
+# fwx_hardware.c: display_name 字符串缺结束引号 -> 补回合法字符串
+hw = os.path.join(src, "package/fcm/fwxd/src/fwx_hardware.c")
+b = open(hw, "rb").read()
+fixed = 0
+for name in ("最小防御", "最大防御"):
+    b, n = re.subn(rb'\.display_name = "[^"\r\n]*\?,',
+                   ('.display_name = "' + name + '",').encode("utf-8"), b, count=1)
+    fixed += n
+if fixed:
+    open(hw, "wb").write(b)
+print(f"[7/7] fwx_hardware.c: 修复 {fixed} 处未闭合的 display_name 字符串")
 PY
 
 echo "HONOR FUR-602/603 设备注入完成。"
