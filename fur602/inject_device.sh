@@ -139,6 +139,43 @@ if os.path.exists(fv):
         print("[5/5] 已修复 fwx-vlan Makefile: 移除无效依赖 kmod-8021q")
     else:
         print("[5/5] fwx-vlan Makefile 无需修复")
+
+# fwxd 的 fwx_common.h 与 fwx.h 重复定义 LOG_ERROR/LOG_WARN/LOG_INFO/LOG_DEBUG。
+# 当 fwx.h 先被包含时，fwx_common.h 重定义 LOG_INFO 为 syslog(LOG_INFO, ...)，
+# 宏自引用被预处理器抑制后变成未声明的标识符，在 GCC 13 musl 下直接编译失败。
+# 修复：先 undef 旧宏，LOG_INFO 的优先级改用数值 6，避免自引用。
+fh = os.path.join(src, "package/fcm/fwxd/src/fwx_common.h")
+if os.path.exists(fh):
+    s = open(fh, encoding="utf-8").read()
+    start = s.find("#define LOG_ERROR(fmt, ...) \\")
+    end = s.find("\n/*", start) if start != -1 else -1
+    if start != -1 and end != -1 and "syslog(LOG_INFO" in s[start:end]:
+        new_block = """#undef LOG_ERROR
+#undef LOG_WARN
+#undef LOG_INFO
+#undef LOG_DEBUG
+
+#define LOG_ERROR(fmt, ...) \\
+    syslog(LOG_ERR, "[FWX][ERROR] " fmt, ##__VA_ARGS__)
+
+#define LOG_WARN(fmt, ...) \\
+    syslog(LOG_WARNING, "[FWX][WARN] " fmt, ##__VA_ARGS__)
+
+#define LOG_INFO(fmt, ...) \\
+    syslog(6, "[FWX][INFO] " fmt, ##__VA_ARGS__)
+
+#if FWX_DEBUG_LEVEL > 0
+#define LOG_DEBUG(fmt, ...) \\
+    syslog(7, "[FWX][DEBUG] " fmt, ##__VA_ARGS__)
+#else
+#define LOG_DEBUG(fmt, ...) do {} while(0)
+#endif
+"""
+        s = s[:start] + new_block + s[end:]
+        open(fh, "w", encoding="utf-8", newline="\n").write(s)
+        print("[6/6] 已修复 fwxd/src/fwx_common.h: 解除 LOG_* 宏冲突")
+    else:
+        print("[6/6] fwxd/src/fwx_common.h 无需修复")
 PY
 
 echo "HONOR FUR-602/603 设备注入完成。"
