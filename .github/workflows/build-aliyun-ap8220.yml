@@ -73,7 +73,7 @@ jobs:
         run: |
           bash fur602/inject_device.sh "$GITHUB_WORKSPACE/openwrt"
           bash ap8220/inject_ap8220.sh "$GITHUB_WORKSPACE/openwrt"
-          cp config/ALIYUN-AP8220.config openwrt/.config
+          rm -f openwrt/.config
           echo "=== device definition ==="
           grep -n -A13 "define Device/aliyun_ap8220" openwrt/target/linux/qualcommax/image/ipq807x.mk
           echo "=== board.d / envtools / caldata / platform ==="
@@ -95,6 +95,7 @@ jobs:
         working-directory: openwrt
         run: |
           set -o pipefail
+          cp "$GITHUB_WORKSPACE/config/ALIYUN-AP8220.config" .config
           cp .config .config.seed
           { echo "=== seed .config check ==="; grep -nE "passwall|openclash" .config.seed | head -30; } | tee configure.log
           make defconfig 2>&1 | tee -a configure.log
