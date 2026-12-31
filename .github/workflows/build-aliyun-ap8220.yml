@@ -1,0 +1,228 @@
+name: Build Aliyun AP8220 (FanchMWRT)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ap8220
+    paths:
+      - '.github/workflows/build-aliyun-ap8220.yml'
+      - 'config/ALIYUN-AP8220.config'
+      - 'ap8220/**'
+      - 'fur602/inject_device.sh'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aliyun-ap8220-fanchmwrt-build
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Shanghai
+  CCACHE_MAXSIZE: 1G
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - name: Checkout build config
+        uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /usr/share/swift /usr/local/share/powershell /opt/az /opt/microsoft \
+            /usr/lib/jvm || true
+          sudo apt-get autoremove --purge -y || true
+          sudo apt-get clean || true
+          df -hT
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential ccache clang flex bison g++ gawk \
+            gcc-multilib g++-multilib gettext git libncurses5-dev libssl-dev libelf-dev \
+            python3-setuptools python3-pyelftools rsync swig unzip zlib1g-dev file wget
+
+      - name: Clone FanchMWRT source
+        run: |
+          git clone --depth 1 -b fanchmwrt-24.10.4 https://github.com/Dear-mizore/fanchmwrt.git openwrt
+          cd openwrt
+          echo "SOURCE_COMMIT=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+          git log -1 --format='%H %cd %s'
+
+      - name: Cache ccache
+        uses: actions/cache@v4
+        with:
+          path: openwrt/.ccache
+          key: ap8220-ccache-fanchmwrt-24.10.4-${{ github.run_id }}
+          restore-keys: |
+            ap8220-ccache-fanchmwrt-24.10.4-
+
+      - name: Cache downloaded sources
+        uses: actions/cache@v4
+        with:
+          path: openwrt/dl
+          key: ap8220-dl-fanchmwrt-24.10.4-${{ github.run_id }}
+          restore-keys: |
+            ap8220-dl-fanchmwrt-24.10.4-
+
+      - name: Inject FanchMWRT build fixes and Aliyun AP8220 device support
+        run: |
+          bash fur602/inject_device.sh "$GITHUB_WORKSPACE/openwrt"
+          bash ap8220/inject_ap8220.sh "$GITHUB_WORKSPACE/openwrt"
+          cp config/ALIYUN-AP8220.config openwrt/.config
+          echo "=== device definition ==="
+          grep -n -A13 "define Device/aliyun_ap8220" openwrt/target/linux/qualcommax/image/ipq807x.mk
+          echo "=== board.d / envtools / caldata / platform ==="
+          grep -n "aliyun,ap8220" openwrt/package/boot/uboot-envtools/files/qualcommax_ipq807x \
+            openwrt/target/linux/qualcommax/ipq807x/base-files/etc/board.d/02_network \
+            openwrt/target/linux/qualcommax/ipq807x/base-files/etc/hotplug.d/firmware/11-ath11k-caldata \
+            openwrt/target/linux/qualcommax/ipq807x/base-files/lib/upgrade/platform.sh
+
+      - name: Update and install feeds
+        working-directory: openwrt
+        run: |
+          ./scripts/feeds update -a
+          ./scripts/feeds install -a
+
+      - name: Configure build
+        working-directory: openwrt
+        run: |
+          make defconfig
+          echo "=== target ==="
+          grep -E "^CONFIG_TARGET_(qualcommax|BOARD|SUBTARGET|MULTI_PROFILE|PER_DEVICE_ROOTFS|ROOTFS|ARCH)" .config | head -30
+          grep -q "^CONFIG_TARGET_qualcommax_ipq807x_DEVICE_aliyun_ap8220=y$" .config
+          echo "=== FWX package selection ==="
+          MISSING=0
+          for sym in fwx fwxd fwx-ids fwx-threat fwx-qos fwx-urlfilter fwx-ddos fwx-vpn fwx-vlan fwx-ipsec fwx-audit fwx-reports fwx-rbac fwx-api fwx-sdwan fwx-ha libfwx_common luci-app-fwx luci-theme-fanchmwrt ipq-wifi-aliyun_ap8220; do
+            if grep -qx "CONFIG_PACKAGE_${sym}=y" .config; then
+              echo "OK   ${sym}"
+            else
+              echo "MISS ${sym}"
+              MISSING=$((MISSING + 1))
+            fi
+          done
+          echo "MISSING_COUNT=${MISSING}"
+          grep -E "^CONFIG_PACKAGE_(ath11k-firmware-ipq8074|wpad-|luci|luci-ssl|luci-theme-bootstrap)" .config || true
+
+      - name: Download source packages
+        working-directory: openwrt
+        run: |
+          make download -j8 V=s || make download -j1 V=s
+          find dl -size -1024c -exec ls -l {} \;
+          find dl -size -1024c -exec rm -f {} \;
+
+      - name: Build firmware
+        working-directory: openwrt
+        run: |
+          set -o pipefail
+          if ! make -j"$(nproc)" V=s 2>&1 | tee build.log; then
+            echo "Parallel build failed, retrying single-threaded (continuing from failed point)..."
+            make -j1 V=s 2>&1 | tee -a build.log
+          fi
+          df -hT
+
+      - name: Collect firmware
+        if: success()
+        run: |
+          mkdir -p out
+          TARGET_DIR="openwrt/bin/targets/qualcommax/ipq807x"
+          ls -lh "$TARGET_DIR"
+          find "$TARGET_DIR" -maxdepth 1 -type f \( \
+            -name '*aliyun_ap8220*' -o \
+            -name 'sha256sums' -o \
+            -name 'profiles.json' \) -exec cp -t out {} +
+          ls -lh out
+          (cd out && sha256sum *) | tee out/SHA256SUMS.txt
+          {
+            echo "### Aliyun AP8220 FanchMWRT build"
+            echo ""
+            echo "- FanchMWRT commit: \`${SOURCE_COMMIT}\`"
+            echo "- Output files:"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for f in out/*; do
+            echo "  - \`$(basename "$f")\` ($(du -h "$f" | cut -f1))" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Upload artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALIYUN-AP8220-fanchmwrt-${{ github.run_number }}
+          path: out/*
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publish release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ALIYUN-AP8220_${{ github.run_number }}_${{ github.run_id }}
+          name: 阿里云 AP8220 FanchMWRT (IPQ8071A, 24.10.4)
+          body: |
+            设备: 阿里云 Aliyun AP8220（Edgecore 代工，IPQ8071A）
+            硬件: IPQ8071A 四核 / 1GB DDR4 / 128MB NAND + 4MB SPI-NOR / 2x 2.5G RJ45 / 2x USB2.0 / QCN5024 2.4G + QCN5054 5G (ath11k)
+            源码: Dear-mizore/fanchmwrt @ fanchmwrt-24.10.4 (OpenWrt 24.10.4, 内核 6.6) + OpenWrt 上游 51d485ef AP8220 适配
+
+            刷机说明（与 OpenWrt 官方 AP8220 流程一致）:
+            - 通过串口连接设备，开机时按住 @ 中断 U-Boot。
+            - 将 *-initramfs-uImage.itb 重命名为 initramfs.bin 并放到 TFTP 服务器，
+              U-Boot 中执行：tftpboot initramfs.bin ; bootm
+            - 进入 OpenWrt 后，用 scp 或 LuCI 上传 *-squashfs-sysupgrade.bin 执行升级。
+            - *-squashfs-factory.ubi 为 UBI 工厂镜像，仅在需要时使用（切勿直接从原厂固件刷它）。
+            默认地址: 192.168.1.1，用户 root，无密码（首次登录请尽快设置密码）。
+          files: out/*
+          fail_on_unmatched_files: true
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-${{ github.run_number }}
+          path: |
+            openwrt/build.log
+            openwrt/.config
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Publish build log branch on failure
+        if: failure()
+        run: |
+          LOGDIR=$(mktemp -d)
+          cd "$LOGDIR"
+          git init -q -b ap8220-logs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f "$GITHUB_WORKSPACE/openwrt/build.log" ]; then
+            tail -n 5000 "$GITHUB_WORKSPACE/openwrt/build.log" > build-tail.log || true
+            gzip -9c build-tail.log > build-tail.log.gz || true
+          else
+            echo "build.log not found" > build-tail.log
+            cp build-tail.log build-tail.log.gz
+          fi
+          if [ -f "$GITHUB_WORKSPACE/openwrt/.config" ]; then
+            cp "$GITHUB_WORKSPACE/openwrt/.config" defconfig.txt
+          fi
+          printf 'run=%s\ncommit=%s\nsource=%s\n' "${{ github.run_number }}" "${{ github.sha }}" "${SOURCE_COMMIT:-unknown}" > meta.txt
+          git add -A
+          git commit -qm "build log run ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ap8220-logs
+
+      - name: Save ccache
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: openwrt/.ccache
+          key: ap8220-ccache-fanchmwrt-24.10.4-${{ github.run_id }}
+
+      - name: Save downloaded sources
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: openwrt/dl
+          key: ap8220-dl-fanchmwrt-24.10.4-${{ github.run_id }}
