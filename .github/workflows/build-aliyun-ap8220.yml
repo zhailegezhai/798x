@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: aliyun-ap8220-fanchmwrt-build
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 env:
   TZ: Asia/Shanghai
@@ -82,10 +82,13 @@ jobs:
             openwrt/target/linux/qualcommax/ipq807x/base-files/etc/hotplug.d/firmware/11-ath11k-caldata \
             openwrt/target/linux/qualcommax/ipq807x/base-files/lib/upgrade/platform.sh
 
-      - name: Update and install feeds
+      - name: Update feeds and upgrade Go toolchain
         working-directory: openwrt
         run: |
           ./scripts/feeds update -a
+          # PassWall 的 Xray-core 26.x / geoview 需要 Go 1.27，官方 pinned 的 Go 1.23 无法编译
+          rm -rf feeds/packages/lang/golang
+          git clone --depth 1 -b 27.x https://github.com/sbwml/packages_lang_golang feeds/packages/lang/golang
           ./scripts/feeds install -a
 
       - name: Configure build
@@ -97,7 +100,7 @@ jobs:
           grep -q "^CONFIG_TARGET_qualcommax_ipq807x_DEVICE_aliyun_ap8220=y$" .config
           echo "=== FWX package selection ==="
           MISSING=0
-          for sym in fwx fwxd fwx-ids fwx-threat fwx-qos fwx-urlfilter fwx-ddos fwx-vpn fwx-vlan fwx-ipsec fwx-audit fwx-reports fwx-rbac fwx-api fwx-sdwan fwx-ha libfwx_common luci-app-fwx luci-theme-fanchmwrt ipq-wifi-aliyun_ap8220; do
+          for sym in fwx fwxd fwx-ids fwx-threat fwx-qos fwx-urlfilter fwx-ddos fwx-vpn fwx-vlan fwx-ipsec fwx-audit fwx-reports fwx-rbac fwx-api fwx-sdwan fwx-ha libfwx_common luci-app-fwx luci-theme-fanchmwrt ipq-wifi-aliyun_ap8220 luci-app-passwall luci-app-openclash xray-core geoview ruby ruby-yaml; do
             if grep -qx "CONFIG_PACKAGE_${sym}=y" .config; then
               echo "OK   ${sym}"
             else
@@ -106,6 +109,11 @@ jobs:
             fi
           done
           echo "MISSING_COUNT=${MISSING}"
+          for sym in luci-app-passwall luci-app-openclash xray-core geoview ruby ruby-yaml; do
+            grep -qx "CONFIG_PACKAGE_${sym}=y" .config || { echo "ERROR: required package not selected: ${sym}"; exit 1; }
+          done
+          echo "=== PassWall options ==="
+          grep -E "^CONFIG_PACKAGE_luci-app-passwall" .config || true
           grep -E "^CONFIG_PACKAGE_(ath11k-firmware-ipq8074|wpad-|luci|luci-ssl|luci-theme-bootstrap)" .config || true
 
       - name: Download source packages
@@ -166,6 +174,7 @@ jobs:
             设备: 阿里云 Aliyun AP8220（Edgecore 代工，IPQ8071A）
             硬件: IPQ8071A 四核 / 1GB DDR4 / 128MB NAND + 4MB SPI-NOR / 2x 2.5G RJ45 / 2x USB2.0 / QCN5024 2.4G + QCN5054 5G (ath11k)
             源码: Dear-mizore/fanchmwrt @ fanchmwrt-24.10.4 (OpenWrt 24.10.4, 内核 6.6) + OpenWrt 上游 51d485ef AP8220 适配
+            内置代理插件: PassWall (Xray 核心 + Geoview 规则) + OpenClash（核心请在 LuCI 内首次运行时在线更新下载）
 
             刷机说明（与 OpenWrt 官方 AP8220 流程一致）:
             - 通过串口连接设备，开机时按住 @ 中断 U-Boot。

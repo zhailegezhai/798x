@@ -174,4 +174,18 @@ else:
     print("[7/7] platform.sh 已包含 aliyun,ap8220，跳过")
 PY
 
+# ---------- 7. 第三方 feeds: PassWall + OpenClash ----------
+FEEDS="$SRC/feeds.conf.default"
+if [ -f "$FEEDS" ] && ! grep -q "^src-git passwall " "$FEEDS"; then
+  cat >> "$FEEDS" <<'EOF_FEEDS'
+
+src-git passwall https://github.com/Openwrt-Passwall/openwrt-passwall.git^a1ae1524afc06848822135c5fbd0f4f1e35fc648
+src-git passwall_packages https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git^35e418bcc0875320d35309485d1bd7fbb5ac8317
+src-git openclash https://github.com/vernesong/OpenClash.git^e553e82e01c697aefbe1555261a503f425e00ccd
+EOF_FEEDS
+  echo "[8/8] feeds.conf.default: 已加入 passwall / passwall_packages / openclash feeds"
+else
+  echo "[8/8] feeds.conf.default 已含 PassWall/OpenClash feeds，跳过"
+fi
+
 echo "Aliyun AP8220 设备注入完成。"
