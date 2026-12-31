@@ -228,6 +228,16 @@ jobs:
             echo "--- passwall Makefile ---"
             head -60 "$GITHUB_WORKSPACE/openwrt/package/feeds/passwall/luci-app-passwall/Makefile" 2>&1 || true
           } > feeds-diag.txt
+          {
+            echo "=== PACKAGE_luci-app-passwall ==="
+            awk '/^config PACKAGE_luci-app-passwall$/{f=1} f{print} f&&/^$/{exit}' "$GITHUB_WORKSPACE/openwrt/tmp/.config-package.in" || true
+            echo "=== PACKAGE_luci-app-openclash ==="
+            awk '/^config PACKAGE_luci-app-openclash$/{f=1} f{print} f&&/^$/{exit}' "$GITHUB_WORKSPACE/openwrt/tmp/.config-package.in" || true
+            echo "=== PACKAGE_ruby-yaml / xray-core / lyaml ==="
+            for pkg in PACKAGE_ruby-yaml PACKAGE_ruby PACKAGE_xray-core PACKAGE_lyaml PACKAGE_geoview; do
+              echo "--- $pkg"; awk -v p="config $pkg" '$0==p{f=1} f{print} f&&/^$/{exit}' "$GITHUB_WORKSPACE/openwrt/tmp/.config-package.in" || true
+            done
+          } > pkg-diag.txt
           printf 'run=%s\ncommit=%s\nsource=%s\n' "${{ github.run_number }}" "${{ github.sha }}" "${SOURCE_COMMIT:-unknown}" > meta.txt
           git add -A
           git commit -qm "build log run ${{ github.run_number }}"
