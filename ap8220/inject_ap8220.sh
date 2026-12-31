@@ -30,10 +30,10 @@ fi
 install -m 0644 "$DTS_SRC" "$DTS_DIR/ipq8071-ap8220.dts"
 echo "[1/7] 已复制 DTS: $DTS_DIR/ipq8071-ap8220.dts"
 
-python3 - "$IMAGE_MK" "$ENVTOOLS_FILE" "$IPQWIFI_MK" "$NETWORK_FILE" "$CALDATA_FILE" "$PLATFORM_FILE" <<'PY'
+python3 - "$IMAGE_MK" "$ENVTOOLS_FILE" "$IPQWIFI_MK" "$NETWORK_FILE" "$CALDATA_FILE" "$PLATFORM_FILE" "$SRC" <<'PY'
 import sys
 
-img, env, ipqwifi, net, cal, plat = sys.argv[1:7]
+img, env, ipqwifi, net, cal, plat, src = sys.argv[1:8]
 
 # ---------- 1. target/linux/qualcommax/image/ipq807x.mk ----------
 s = open(img, encoding="utf-8").read()
@@ -180,6 +180,36 @@ if "aliyun,ap8220" not in s:
     print("[7/7] 已写入 platform.sh: active=1 -> rootfs1, 否则 rootfs2")
 else:
     print("[7/7] platform.sh 已包含 aliyun,ap8220，跳过")
+
+# ---------- 7. ath11k-firmware：改用本地预取的 IPQ8074 固件文件 ----------
+import os
+ath = os.path.join(src, "package/firmware/ath11k-firmware/Makefile")
+if os.path.exists(ath):
+    t = open(ath, encoding="utf-8").read()
+    old_decl = """PKG_SOURCE_DATE:=2024-10-14
+PKG_SOURCE_VERSION:=15f050122da5ef5bef2cc8c7c19dfb7f98060a49
+PKG_MIRROR_HASH:=e7a89d1570f32552ade539376181494724b5eafb31d00451ff2dcf5a2922a0cb
+PKG_RELEASE:=1
+
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_URL:=https://git.codelinaro.org/clo/ath-firmware/ath11k-firmware.git
+"""
+    new_decl = """PKG_RELEASE:=1
+# 本地 files/ipq8074 提供 IPQ8074 固件（工作流从 GitHub 镜像预取，避免 CDN 大包下载卡住）
+"""
+    old_inst = "$(PKG_BUILD_DIR)/IPQ8074/hw2.0/2.9.0.1/WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1/*"
+    new_inst = "./files/ipq8074/*"
+    if old_decl in t:
+        t = t.replace(old_decl, new_decl, 1)
+    if old_inst in t:
+        t = t.replace(old_inst, new_inst, 1)
+    if "files/ipq8074" in t:
+        open(ath, "w", encoding="utf-8", newline="\n").write(t)
+        print("[9/9] 已改写 ath11k-firmware: 使用本地 files/ipq8074 固件")
+    else:
+        print("[9/9] ath11k-firmware 未改动（未找到预期片段）")
+else:
+    print("[9/9] ath11k-firmware Makefile 不存在，跳过")
 PY
 
 # ---------- 7. 第三方 feeds: PassWall + OpenClash ----------

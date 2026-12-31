@@ -122,49 +122,28 @@ jobs:
           grep -E "^CONFIG_PACKAGE_luci-app-passwall" .config || true
           grep -E "^CONFIG_PACKAGE_(ath11k-firmware-ipq8074|wpad-|luci|luci-ssl|luci-theme-bootstrap)" .config || true
 
-      - name: Prefetch ath11k firmware archive (HTTP/1.1, resumable)
+      - name: Prepare IPQ8074 ath11k firmware files (GitHub mirror)
         working-directory: openwrt
         run: |
-          set -o pipefail
-          mkdir -p dl
-          F="dl/ath11k-firmware-2024.10.14~15f05012.tar.zst"
-          H="e7a89d1570f32552ade539376181494724b5eafb31d00451ff2dcf5a2922a0cb"
-          {
-          if [ -f "$F" ] && [ "$(sha256sum "$F" | cut -d' ' -f1)" = "$H" ]; then
-            echo "ath11k firmware archive already present and valid"
-            exit 0
-          fi
-          for attempt in $(seq 1 40); do
-            if [ -f "$F" ] && [ "$(sha256sum "$F" | cut -d' ' -f1)" = "$H" ]; then
-              echo "ath11k firmware archive OK after $((attempt-1)) attempts"
-              exit 0
-            fi
-            start=$(stat -c%s "$F" 2>/dev/null || echo 0)
-            echo "=== attempt $attempt, have ${start} bytes ==="
-            for url in \
-              "https://sources.cdn.openwrt.org/ath11k-firmware-2024.10.14~15f05012.tar.zst" \
-              "https://sources.openwrt.org/ath11k-firmware-2024.10.14~15f05012.tar.zst"; do
-              echo "fetch: $url"
-              curl -fL --http1.1 --connect-timeout 15 --max-time 60 \
-                --speed-time 15 --speed-limit 512 \
-                -C - -o "$F" "$url" || true
-              if [ -f "$F" ] && [ "$(sha256sum "$F" | cut -d' ' -f1)" = "$H" ]; then
-                echo "ath11k firmware archive OK"
-                exit 0
+          set -euo pipefail
+          D="package/firmware/ath11k-firmware/files/ipq8074"
+          mkdir -p "$D"
+          BASE="https://raw.githubusercontent.com/skramstad/ath11k-firmware/main/IPQ8074/hw2.0/2.9.0.1/WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1"
+          FILES="Notice.txt m3_fw.b00 m3_fw.b01 m3_fw.b02 m3_fw.flist m3_fw.mdt q6_fw.b00 q6_fw.b01 q6_fw.b02 q6_fw.b03 q6_fw.b04 q6_fw.b05 q6_fw.b07 q6_fw.b08 q6_fw.flist q6_fw.mdt"
+          for attempt in 1 2 3 4; do
+            ok=1
+            for f in $FILES; do
+              if [ ! -s "$D/$f" ]; then
+                curl -fsSL --retry 5 --retry-delay 2 --max-time 90 -o "$D/$f" "$BASE/$f" || ok=0
               fi
-              echo "after fetch: $(stat -c%s "$F" 2>/dev/null || echo 0) bytes"
             done
-            # 没有任何进展则丢弃损坏的 partial 文件重新开始
-            after=$(stat -c%s "$F" 2>/dev/null || echo 0)
-            if [ "$after" -le "$start" ]; then
-              echo "no progress in this round, removing partial file and retrying"
-              rm -f "$F"
-            fi
+            [ "$ok" = 1 ] && break
+            echo "retrying missing firmware files (attempt $attempt)"
           done
-          echo "ERROR: failed to fetch ath11k firmware archive" >&2
-          exit 1
-          } 2>&1 | tee download.log
-          test -f "$F" && [ "$(sha256sum "$F" | cut -d' ' -f1)" = "$H" ]
+          ls -l "$D"
+          total=$(stat -c%s "$D"/* | awk '{s+=$1} END{print s}')
+          echo "total bytes: $total (expected 5568384)"
+          [ "$total" -eq 5568384 ]
 
       - name: Download source packages
         working-directory: openwrt
