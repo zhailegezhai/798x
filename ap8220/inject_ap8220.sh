@@ -176,6 +176,13 @@ PY
 
 # ---------- 7. 第三方 feeds: PassWall + OpenClash ----------
 FEEDS="$SRC/feeds.conf.default"
+# 固定 fanchmwrt 附加 feed 到 2026-10-22 提交（59c6b96）：
+# 之后新增的 luci-app-fwx-topology 与 luci-compat 形成 Kconfig 递归依赖（rpcd 循环），
+# 会导致 make defconfig 报 "recursive dependency detected" 并丢弃依赖 select 的包。
+if [ -f "$FEEDS" ] && ! grep -q "fanchmwrt-packages.git\^" "$FEEDS"; then
+  sed -i 's#^src-git fanchmwrt https://github.com/fanchmwrt/fanchmwrt-packages.git$#src-git fanchmwrt https://github.com/fanchmwrt/fanchmwrt-packages.git^59c6b967e611a8c8562f3fd17eaa6aec9977f071#' "$FEEDS"
+  echo "[8/8] feeds.conf.default: 已固定 fanchmwrt feed 到 59c6b96"
+fi
 if [ -f "$FEEDS" ] && ! grep -q "^src-git passwall " "$FEEDS"; then
   cat >> "$FEEDS" <<'EOF_FEEDS'
 
