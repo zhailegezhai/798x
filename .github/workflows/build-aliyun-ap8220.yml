@@ -229,14 +229,16 @@ jobs:
             head -60 "$GITHUB_WORKSPACE/openwrt/package/feeds/passwall/luci-app-passwall/Makefile" 2>&1 || true
           } > feeds-diag.txt
           {
-            echo "=== PACKAGE_luci-app-passwall ==="
-            awk '/^config PACKAGE_luci-app-passwall$/{f=1} f{print} f&&/^$/{exit}' "$GITHUB_WORKSPACE/openwrt/tmp/.config-package.in" || true
-            echo "=== PACKAGE_luci-app-openclash ==="
-            awk '/^config PACKAGE_luci-app-openclash$/{f=1} f{print} f&&/^$/{exit}' "$GITHUB_WORKSPACE/openwrt/tmp/.config-package.in" || true
-            echo "=== PACKAGE_ruby-yaml / xray-core / lyaml ==="
-            for pkg in PACKAGE_ruby-yaml PACKAGE_ruby PACKAGE_xray-core PACKAGE_lyaml PACKAGE_geoview; do
-              echo "--- $pkg"; awk -v p="config $pkg" '$0==p{f=1} f{print} f&&/^$/{exit}' "$GITHUB_WORKSPACE/openwrt/tmp/.config-package.in" || true
-            done
+            echo "=== tmp listing ==="
+            ls -la "$GITHUB_WORKSPACE/openwrt/tmp" | head -30 || true
+            echo "=== find config-package.in ==="
+            find "$GITHUB_WORKSPACE/openwrt" -maxdepth 3 -name "*.config-package.in" -o -maxdepth 3 -name ".config-package.in" 2>/dev/null | head || true
+            echo "=== grep passwall/openclash in tmp/.config-package.in ==="
+            grep -n "luci-app-passwall\|luci-app-openclash" "$GITHUB_WORKSPACE/openwrt/tmp/.config-package.in" 2>&1 | head -30 || true
+            echo "=== context passwall ==="
+            grep -n -B2 -A25 "PACKAGE_luci-app-passwall" "$GITHUB_WORKSPACE/openwrt/tmp/.config-package.in" 2>&1 | head -70 || true
+            echo "=== context openclash ==="
+            grep -n -B2 -A25 "PACKAGE_luci-app-openclash" "$GITHUB_WORKSPACE/openwrt/tmp/.config-package.in" 2>&1 | head -70 || true
           } > pkg-diag.txt
           printf 'run=%s\ncommit=%s\nsource=%s\n' "${{ github.run_number }}" "${{ github.sha }}" "${SOURCE_COMMIT:-unknown}" > meta.txt
           git add -A
