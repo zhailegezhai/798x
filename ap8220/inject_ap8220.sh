@@ -89,9 +89,17 @@ if "aliyun_ap8220" not in s:
         raise SystemExit("ERROR: ipq-wifi generate 行中未找到 8devices_mango")
     s = s.replace(old2, new2, 1)
     changed = True
+# ipq-wifi 源码默认从 git.openwrt.org 全量克隆 qca-wireless，CI 上极易卡住；
+# 改用 GitHub 镜像（同一提交 a1529e18，内容一致），克隆仅数秒。
+old_url = "PKG_SOURCE_URL=$(PROJECT_GIT)/project/firmware/qca-wireless.git"
+new_url = "PKG_SOURCE_URL=https://github.com/openwrt/firmware_qca-wireless.git"
+if old_url in s:
+    s = s.replace(old_url, new_url, 1)
+    changed = True
+
 if changed:
     open(ipqwifi, "w", encoding="utf-8", newline="\n").write(s)
-    print("[4/7] 已写入 ipq-wifi/Makefile: ipq-wifi-aliyun_ap8220")
+    print("[4/7] 已写入 ipq-wifi/Makefile: ipq-wifi-aliyun_ap8220 + GitHub 镜像源")
 else:
     print("[4/7] ipq-wifi/Makefile 已包含 aliyun_ap8220，跳过")
 

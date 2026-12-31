@@ -125,7 +125,8 @@ jobs:
       - name: Download source packages
         working-directory: openwrt
         run: |
-          make download -j8 V=s || make download -j1 V=s
+          set -o pipefail
+          timeout 1500 make download -j8 V=s 2>&1 | tee download.log || timeout 900 make download -j1 V=s 2>&1 | tee -a download.log
           find dl -size -1024c -exec ls -l {} \;
           find dl -size -1024c -exec rm -f {} \;
 
@@ -201,6 +202,7 @@ jobs:
             openwrt/build.log
             openwrt/.config
             openwrt/configure.log
+            openwrt/download.log
           if-no-files-found: ignore
           retention-days: 7
 
@@ -227,6 +229,9 @@ jobs:
           fi
           if [ -f "$GITHUB_WORKSPACE/openwrt/.config.seed" ]; then
             cp "$GITHUB_WORKSPACE/openwrt/.config.seed" seed.config || true
+          fi
+          if [ -f "$GITHUB_WORKSPACE/openwrt/download.log" ]; then
+            cp "$GITHUB_WORKSPACE/openwrt/download.log" download.log || true
           fi
           {
             echo "--- feeds symlinks ---"
