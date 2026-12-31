@@ -1,0 +1,978 @@
+make[1]: Entering directory '/home/runner/work/798x/798x/openwrt/scripts/config'
+make[1]: 'conf' is up to date.
+make[1]: Leaving directory '/home/runner/work/798x/798x/openwrt/scripts/config'
++ mkdir -p /home/runner/work/798x/798x/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl
++ cd /home/runner/work/798x/798x/openwrt/staging_dir/toolchain-aarch64_cortex-a53_gcc-13.3.0_musl
++ ln -nsf lib lib64
++ ln -nsf lib lib32
++ mkdir -p stamp lib usr/include usr/lib
+WARNING: Makefile 'package/fcm/fwx-ids/Makefile' has a dependency on 'suricata', which does not exist
+WARNING: Makefile 'package/feeds/fanchmwrt/luci-app-fwx-fastnat/Makefile' has a dependency on 'kmod-shortcut-fe', which does not exist
+WARNING: Makefile 'package/fcm/fwx-ids/Makefile' has a dependency on 'suricata', which does not exist
+WARNING: Makefile 'package/feeds/fanchmwrt/luci-app-fwx-fastnat/Makefile' has a dependency on 'kmod-shortcut-fe', which does not exist
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/scripts/config'
+make[2]: 'conf' is up to date.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/scripts/config'
+time: target/linux/prereq#0.15#0.17#0.31
+make[1]: Entering directory '/home/runner/work/798x/798x/openwrt'
+mkdir -p /home/runner/work/798x/798x/openwrt/bin/targets/qualcommax/ipq807x
++ mkdir -p /home/runner/work/798x/798x/openwrt/staging_dir/target-aarch64_cortex-a53_musl
++ mkdir -p /home/runner/work/798x/798x/openwrt/staging_dir/host
++ cd /home/runner/work/798x/798x/openwrt/staging_dir/target-aarch64_cortex-a53_musl
++ mkdir -p bin lib stamp usr/include usr/lib
++ cd /home/runner/work/798x/798x/openwrt/staging_dir/host
++ mkdir -p bin lib stamp usr/include usr/lib
+mkdir -p /home/runner/work/798x/798x/openwrt/build_dir/target-aarch64_cortex-a53_musl/stamp
+mkdir -p /home/runner/work/798x/798x/openwrt/build_dir/host/stamp /home/runner/work/798x/798x/openwrt/staging_dir/host/include/sys
+touch /home/runner/work/798x/798x/openwrt/staging_dir/target-aarch64_cortex-a53_musl/.prepared
+install -m0644 /home/runner/work/798x/798x/openwrt/tools/include/*.h /home/runner/work/798x/798x/openwrt/staging_dir/host/include/
+install -m0644 /home/runner/work/798x/798x/openwrt/tools/include/sys/*.h /home/runner/work/798x/798x/openwrt/staging_dir/host/include/sys/
+ln -snf lib /home/runner/work/798x/798x/openwrt/staging_dir/host/lib64
+touch /home/runner/work/798x/798x/openwrt/staging_dir/host/.prepared
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/flock'
+[ ! -d ./src/ ] || cp -fpR ./src/* /home/runner/work/798x/798x/openwrt/build_dir/host/flock-2.18
+touch /home/runner/work/798x/798x/openwrt/build_dir/host/flock-2.18/.prepared79d0fb5e1907b9f651cdf5e6c0cdaa2c_6664517399ebbbc92a37c5bb081b5c53
+(cd /home/runner/work/798x/798x/openwrt/build_dir/host/flock-2.18/; if [ -x configure ]; then cp -fpR /home/runner/work/798x/798x/openwrt/scripts/config.{guess,sub} /home/runner/work/798x/798x/openwrt/build_dir/host/flock-2.18// && CC="/home/runner/work/798x/798x/openwrt/staging_dir/host/bin/gcc" CFLAGS="-O2 -I/home/runner/work/798x/798x/openwrt/staging_dir/host/include " CXX="/home/runner/work/798x/798x/openwrt/staging_dir/host/bin/g++" CPPFLAGS="-I/home/runner/work/798x/798x/openwrt/staging_dir/host/include " CXXFLAGS="-O2 -I/home/runner/work/798x/798x/openwrt/staging_dir/host/include " LDFLAGS="-L/home/runner/work/798x/798x/openwrt/staging_dir/host/lib " CONFIG_SHELL="/usr/bin/env bash"  bash ./configure --target=x86_64-pc-linux-gnu --host=x86_64-pc-linux-gnu --build=x86_64-pc-linux-gnu --disable-dependency-tracking --program-prefix="" --program-suffix="" --prefix=/home/runner/work/798x/798x/openwrt/staging_dir/host --exec-prefix=/home/runner/work/798x/798x/openwrt/staging_dir/host --sysconfdir=/home/runner/work/798x/798x/openwrt/staging_dir/host/etc --localstatedir=/home/runner/work/798x/798x/openwrt/staging_dir/host/var --sbindir=/home/runner/work/798x/798x/openwrt/staging_dir/host/bin ; fi )
+touch /home/runner/work/798x/798x/openwrt/build_dir/host/flock-2.18/.configured
+mkdir -p /home/runner/work/798x/798x/openwrt/build_dir/host/flock-2.18
+/home/runner/work/798x/798x/openwrt/staging_dir/host/bin/gcc -O2 -I/home/runner/work/798x/798x/openwrt/staging_dir/host/include  -o /home/runner/work/798x/798x/openwrt/build_dir/host/flock-2.18/flock src/flock.c
+touch /home/runner/work/798x/798x/openwrt/build_dir/host/flock-2.18/.built
+install -m0755 /home/runner/work/798x/798x/openwrt/build_dir/host/flock-2.18/flock /home/runner/work/798x/798x/openwrt/staging_dir/host/bin/
+mkdir -p /home/runner/work/798x/798x/openwrt/staging_dir/host/stamp
+touch /home/runner/work/798x/798x/openwrt/build_dir/host/flock-2.18/.built
+touch /home/runner/work/798x/798x/openwrt/staging_dir/host/stamp/.flock_installed 
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/flock'
+time: tools/flock/compile#0.10#0.07#0.17
+make[1]: Leaving directory '/home/runner/work/798x/798x/openwrt'
+make[1]: Entering directory '/home/runner/work/798x/798x/openwrt'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/autoconf'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/autoconf-archive'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/bc'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/automake'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/bison'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/cpio'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/cmake'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/dosfstools'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/autoconf-archive'
+time: tools/autoconf-archive/download#0.03#0.05#0.17
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/bc'
+time: tools/bc/download#0.04#0.04#0.18
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/dosfstools'
+time: tools/dosfstools/download#0.04#0.05#0.18
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/automake'
+time: tools/automake/download#0.04#0.04#0.20
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/bison'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/e2fsprogs'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/autoconf'
+time: tools/autoconf/download#0.05#0.04#0.21
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/elfutils'
+time: tools/bison/download#0.04#0.04#0.20
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/fakeroot'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/cpio'
+time: tools/cpio/download#0.04#0.04#0.21
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/firmware-utils'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/expat'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/findutils'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/flex'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/cmake'
+time: tools/cmake/download#0.04#0.05#0.22
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/gengetopt'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/flex'
+time: tools/flex/download#0.02#0.04#0.16
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/gengetopt'
+time: tools/gengetopt/download#0.02#0.03#0.15
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/findutils'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/fakeroot'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/firmware-utils'
+time: tools/firmware-utils/download#0.04#0.04#0.18
+time: tools/findutils/download#0.04#0.04#0.18
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/elfutils'
+time: tools/fakeroot/download#0.03#0.06#0.19
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/expat'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/e2fsprogs'
+time: tools/elfutils/download#0.03#0.05#0.20
+time: tools/expat/download#0.04#0.04#0.18
+time: tools/e2fsprogs/download#0.04#0.05#0.21
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/gnulib'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/libtool'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/meson'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/libressl'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/m4'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/make-ext4fs'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/lzma'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/missing-macros'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/missing-macros'
+time: tools/missing-macros/download#0.03#0.03#0.17
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/gnulib'
+time: tools/gnulib/download#0.04#0.05#0.20
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/make-ext4fs'
+time: tools/make-ext4fs/download#0.03#0.05#0.19
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/libressl'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/m4'
+time: tools/m4/download#0.03#0.05#0.19
+time: tools/libressl/download#0.02#0.03#0.20
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/lzma'
+time: tools/lzma/download#0.03#0.03#0.20
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/mkimage'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/meson'
+time: tools/meson/download#0.04#0.04#0.21
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/libtool'
+time: tools/libtool/download#0.03#0.04#0.22
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/mklibs'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/mtd-utils'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/patch-image'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/ninja'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/mtools'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/padjffs2'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/patchelf'
+bash: line 1: /home/runner/work/798x/798x/openwrt/staging_dir/host/bin/ninja: No such file or directory
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/padjffs2'
+time: tools/padjffs2/download#0.01#0.03#0.19
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/mklibs'
+time: tools/mklibs/download#0.03#0.05#0.23
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/ninja'
+time: tools/ninja/download#0.03#0.05#0.21
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/patch-image'
+time: tools/patch-image/download#0.03#0.04#0.22
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/mkimage'
+time: tools/mkimage/download#0.04#0.05#0.25
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/pkgconf'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/squashfs4'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/patchelf'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/mtd-utils'
+time: tools/mtd-utils/download#0.03#0.03#0.24
+time: tools/patchelf/download#0.03#0.05#0.23
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/sstrip'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/mtools'
+time: tools/mtools/download#0.03#0.05#0.25
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/quilt'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/util-linux'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/xz'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/zip'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/zlib'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/pkgconf'
+time: tools/pkgconf/download#0.04#0.04#0.18
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/zlib'
+time: tools/zlib/download#0.02#0.03#0.14
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/quilt'
+time: tools/quilt/download#0.03#0.05#0.18
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/squashfs4'
+time: tools/squashfs4/download#0.03#0.05#0.20
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/gmp'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/mpc'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/sstrip'
+time: tools/sstrip/download#0.04#0.05#0.20
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/zip'
+time: tools/zip/download#0.04#0.04#0.19
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/ccache'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/mpfr'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/util-linux'
+time: tools/util-linux/download#0.04#0.05#0.21
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/patch'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/libdeflate'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/xz'
+time: tools/xz/download#0.04#0.05#0.21
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/tar'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/zstd'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/mpc'
+time: tools/mpc/download#0.02#0.05#0.20
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/gmp'
+time: tools/gmp/download#0.04#0.04#0.20
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/zstd'
+time: tools/zstd/download#0.02#0.03#0.16
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/libdeflate'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/ccache'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/tar'
+time: tools/tar/download#0.02#0.04#0.18
+time: tools/libdeflate/download#0.02#0.04#0.19
+time: tools/ccache/download#0.02#0.03#0.21
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/flock'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/tools/sed'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/mpfr'
+time: tools/mpfr/download#0.02#0.04#0.22
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/patch'
+time: tools/patch/download#0.03#0.03#0.20
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/flock'
+time: tools/flock/download#0.03#0.03#0.07
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/tools/sed'
+time: tools/sed/download#0.02#0.04#0.07
+make[1]: Leaving directory '/home/runner/work/798x/798x/openwrt'
+make[1]: Entering directory '/home/runner/work/798x/798x/openwrt'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/toolchain/kernel-headers'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/toolchain/gcc/final'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/toolchain/gdb'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/toolchain/binutils'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/toolchain/gcc/initial'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/toolchain/musl'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/toolchain/fortify-headers'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/toolchain/gdb'
+time: toolchain/gdb/download#0.02#0.01#0.08
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/toolchain/gcc/final'
+time: toolchain/gcc/final/download#0.02#0.02#0.08
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/toolchain/binutils'
+time: toolchain/binutils/download#0.02#0.02#0.08
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/toolchain/gcc/initial'
+time: toolchain/gcc/initial/download#0.03#0.02#0.09
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/toolchain/fortify-headers'
+time: toolchain/fortify-headers/download#0.03#0.02#0.09
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/toolchain/kernel-headers'
+time: toolchain/kernel-headers/download#0.03#0.02#0.11
+ccache: error: Could not find compiler "aarch64-openwrt-linux-musl-gcc" in PATH
+ccache: error: Could not find compiler "aarch64-openwrt-linux-musl-gcc" in PATH
+ccache: error: Could not find compiler "aarch64-openwrt-linux-musl-gcc" in PATH
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/toolchain/musl'
+time: toolchain/musl/download#0.05#0.05#0.13
+make[1]: Leaving directory '/home/runner/work/798x/798x/openwrt'
+make[1]: Entering directory '/home/runner/work/798x/798x/openwrt'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-api'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-ddos'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/boot/uboot-envtools'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/base-files'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-ids'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-audit'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-ha'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-audit'
+time: package/fcm/fwx-audit/download#0.07#0.08#0.27
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-ipsec'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-api'
+time: package/fcm/fwx-api/download#0.07#0.08#0.31
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-qos'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx'
+time: package/fcm/fwx/download#0.09#0.08#0.34
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-ids'
+time: package/fcm/fwx-ids/download#0.07#0.08#0.35
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-ddos'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-ha'
+time: package/fcm/fwx-ha/download#0.08#0.07#0.34
+time: package/fcm/fwx-ddos/download#0.07#0.08#0.36
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-rbac'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-sdwan'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-reports'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-threat'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/base-files'
+time: package/base-files/download#0.13#0.09#0.51
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-urlfilter'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-qos'
+time: package/fcm/fwx-qos/download#0.08#0.07#0.30
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/boot/uboot-envtools'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-ipsec'
+time: package/boot/uboot-envtools/download#0.21#0.09#0.64
+time: package/fcm/fwx-ipsec/download#0.08#0.07#0.34
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-vlan'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwxd'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-vpn'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-reports'
+time: package/fcm/fwx-reports/download#0.08#0.07#0.32
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/libfwx_common'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-sdwan'
+time: package/fcm/fwx-sdwan/download#0.08#0.07#0.36
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-threat'
+time: package/fcm/fwx-threat/download#0.08#0.07#0.36
+make[2]: Nothing to be done for 'download'.
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/luci-app-fwx'
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-rbac'
+time: package/fcm/fwx-rbac/download#0.08#0.07#0.40
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/fcm/luci-theme-fanchmwrt'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-appfilter'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-urlfilter'
+time: package/fcm/fwx-urlfilter/download#0.08#0.07#0.31
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-dashboard'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-vpn'
+time: package/fcm/fwx-vpn/download#0.08#0.07#0.28
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-dashboard-setting'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwx-vlan'
+time: package/fcm/fwx-vlan/download#0.07#0.08#0.32
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/fwxd'
+time: package/fcm/fwxd/download#0.08#0.07#0.32
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-macfilter'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-feature'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/libfwx_common'
+time: package/fcm/libfwx_common/download#0.07#0.08#0.35
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-network'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-appfilter'
+time: package/feeds/fanchmwrt/luci-app-fwx-appfilter/download#0.08#0.08#0.40
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-record'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-dashboard'
+time: package/feeds/fanchmwrt/luci-app-fwx-dashboard/download#0.09#0.07#0.36
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-resources'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-macfilter'
+time: package/feeds/fanchmwrt/luci-app-fwx-macfilter/download#0.07#0.09#0.33
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-feature'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-dashboard-setting'
+time: package/feeds/fanchmwrt/luci-app-fwx-dashboard-setting/download#0.07#0.09#0.38
+time: package/feeds/fanchmwrt/luci-app-fwx-feature/download#0.08#0.07#0.35
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-system'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-user'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/collections/luci'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/luci-app-fwx'
+time: package/fcm/luci-app-fwx/download#0.12#0.18#0.62
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/fcm/luci-theme-fanchmwrt'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/applications/luci-app-ddns'
+time: package/fcm/luci-theme-fanchmwrt/download#0.12#0.17#0.64
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-network'
+time: package/feeds/fanchmwrt/luci-app-fwx-network/download#0.09#0.07#0.33
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/applications/luci-app-firewall'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/applications/luci-app-package-manager'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-resources'
+time: package/feeds/fanchmwrt/luci-app-fwx-resources/download#0.07#0.08#0.32
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-record'
+time: package/feeds/fanchmwrt/luci-app-fwx-record/download#0.07#0.09#0.37
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/applications/luci-app-uhttpd'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/applications/luci-app-upnp'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-system'
+time: package/feeds/fanchmwrt/luci-app-fwx-system/download#0.08#0.08#0.35
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/applications/luci-app-wol'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/fanchmwrt/luci-app-fwx-user'
+time: package/feeds/fanchmwrt/luci-app-fwx-user/download#0.08#0.08#0.36
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/modules/luci-base'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/collections/luci'
+time: package/feeds/luci/luci/download#0.13#0.16#0.61
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/modules/luci-compat'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/modules/luci-compat'
+time: package/feeds/luci/luci-compat/download#0.11#0.18#0.57
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/libs/luci-lib-base'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/applications/luci-app-firewall'
+time: package/feeds/luci/luci-app-firewall/download#0.23#0.39#1.20
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/applications/luci-app-ddns'
+time: package/feeds/luci/luci-app-ddns/download#0.22#0.38#1.24
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/libs/luci-lib-ipkg'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/libs/luci-lib-ip'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/applications/luci-app-package-manager'
+time: package/feeds/luci/luci-app-package-manager/download#0.24#0.37#1.32
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/libs/luci-lib-jsonc'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/applications/luci-app-uhttpd'
+time: package/feeds/luci/luci-app-uhttpd/download#0.23#0.36#1.30
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/applications/luci-app-upnp'
+time: package/feeds/luci/luci-app-upnp/download#0.21#0.39#1.29
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/libs/luci-lib-nixio'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/collections/luci-light'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/applications/luci-app-wol'
+time: package/feeds/luci/luci-app-wol/download#0.22#0.37#1.21
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/modules/luci-lua-runtime'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/libs/luci-lib-base'
+time: package/feeds/luci/luci-lib-base/download#0.11#0.17#0.61
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/modules/luci-mod-admin-full'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/libs/luci-lib-ipkg'
+time: package/feeds/luci/luci-lib-ipkg/download#0.11#0.18#0.60
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/modules/luci-mod-network'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/modules/luci-base'
+time: package/feeds/luci/luci-base/download#0.28#0.46#1.58
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/modules/luci-mod-status'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/libs/luci-lib-ip'
+time: package/feeds/luci/luci-lib-ip/download#0.15#0.21#0.80
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/modules/luci-mod-system'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/collections/luci-light'
+time: package/feeds/luci/luci-light/download#0.13#0.16#0.60
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/protocols/luci-proto-ipv6'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/libs/luci-lib-jsonc'
+time: package/feeds/luci/luci-lib-jsonc/download#0.14#0.22#0.78
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/protocols/luci-proto-ppp'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/libs/luci-lib-nixio'
+time: package/feeds/luci/luci-lib-nixio/download#0.16#0.23#0.77
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/collections/luci-ssl'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/modules/luci-lua-runtime'
+time: package/feeds/luci/luci-lua-runtime/download#0.15#0.22#0.76
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/themes/luci-theme-bootstrap'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/modules/luci-mod-network'
+time: package/feeds/luci/luci-mod-network/download#0.12#0.17#0.58
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/modules/luci-mod-admin-full'
+time: package/feeds/luci/luci-mod-admin-full/download#0.11#0.18#0.66
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/contrib/package/lucihttp'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/libs/rpcd-mod-luci'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/modules/luci-mod-system'
+time: package/feeds/luci/luci-mod-system/download#0.12#0.17#0.59
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/libs/rpcd-mod-rrdns'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/modules/luci-mod-status'
+time: package/feeds/luci/luci-mod-status/download#0.14#0.23#0.79
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/protocols/luci-proto-ipv6'
+time: package/feeds/luci/luci-proto-ipv6/download#0.12#0.16#0.63
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/contrib/package/ucode-mod-html'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/luci/contrib/package/ucode-mod-lua'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/protocols/luci-proto-ppp'
+time: package/feeds/luci/luci-proto-ppp/download#0.11#0.18#0.58
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/openclash/luci-app-openclash'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/libs/rpcd-mod-luci'
+time: package/feeds/luci/rpcd-mod-luci/download#0.08#0.07#0.31
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/contrib/package/lucihttp'
+time: package/feeds/luci/lucihttp/download#0.09#0.07#0.36
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/utils/bash'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/cgi-io'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/collections/luci-ssl'
+time: package/feeds/luci/luci-ssl/download#0.11#0.17#0.58
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/conntrack-tools'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/themes/luci-theme-bootstrap'
+time: package/feeds/luci/luci-theme-bootstrap/download#0.12#0.17#0.64
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/utils/coremark'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/libs/rpcd-mod-rrdns'
+time: package/feeds/luci/rpcd-mod-rrdns/download#0.07#0.08#0.34
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/utils/coreutils'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/contrib/package/ucode-mod-lua'
+time: package/feeds/luci/ucode-mod-lua/download#0.08#0.07#0.31
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/curl'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/luci/contrib/package/ucode-mod-html'
+time: package/feeds/luci/ucode-mod-html/download#0.07#0.08#0.36
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/openclash/luci-app-openclash'
+time: package/feeds/openclash/luci-app-openclash/download#0.09#0.08#0.34
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/ddns-scripts'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/etherwake'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/conntrack-tools'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/cgi-io'
+time: package/feeds/packages/conntrack-tools/download#0.08#0.08#0.36
+time: package/feeds/packages/cgi-io/download#0.08#0.08#0.38
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/utils/bash'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/file'
+time: package/feeds/packages/bash/download#0.13#0.09#0.44
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/keepalived'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/utils/kmod'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/utils/coremark'
+time: package/feeds/packages/coremark/download#0.08#0.08#0.37
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/libcap-ng'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/curl'
+time: package/feeds/packages/curl/download#0.11#0.07#0.37
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/libnetfilter-cthelper'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/ddns-scripts'
+time: package/feeds/packages/ddns-scripts/download#0.08#0.09#0.36
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/libnetfilter-cttimeout'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/etherwake'
+time: package/feeds/packages/etherwake/download#0.08#0.08#0.38
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/libnetfilter-queue'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/utils/coreutils'
+time: package/feeds/packages/coreutils/download#0.17#0.08#0.50
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/lang/lyaml'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/file'
+time: package/feeds/packages/file/download#0.09#0.08#0.34
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/microsocks'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/utils/kmod'
+time: package/feeds/packages/kmod/download#0.08#0.08#0.37
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/keepalived'
+time: package/feeds/packages/keepalived/download#0.11#0.08#0.40
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/mwan3'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/libcap-ng'
+time: package/feeds/packages/libcap-ng/download#0.07#0.09#0.34
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/miniupnpd'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/nghttp2'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/libnetfilter-cthelper'
+time: package/feeds/packages/libnetfilter-cthelper/download#0.08#0.08#0.34
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/qrencode'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/libnetfilter-cttimeout'
+time: package/feeds/packages/libnetfilter-cttimeout/download#0.08#0.09#0.37
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/lang/ruby'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/microsocks'
+time: package/feeds/packages/microsocks/download#0.07#0.09#0.31
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/lang/lyaml'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/libnetfilter-queue'
+time: package/feeds/packages/libnetfilter-queue/download#0.08#0.08#0.41
+time: package/feeds/packages/lyaml/download#0.08#0.08#0.37
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/strongswan'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/wget'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/utils/unzip'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/miniupnpd'
+time: package/feeds/packages/miniupnpd/nftables/download#0.08#0.09#0.33
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/mwan3'
+time: package/feeds/packages/mwan3/download#0.07#0.09#0.34
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/xray-core'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/utils/xz'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/nghttp2'
+time: package/feeds/packages/nghttp2/download#0.08#0.09#0.40
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/yaml'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/qrencode'
+time: package/feeds/packages/qrencode/download#0.07#0.09#0.34
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/passwall/luci-app-passwall'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/wget'
+time: package/feeds/packages/wget/ssl/download#0.10#0.09#0.39
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/xray-core'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/utils/unzip'
+time: package/feeds/packages/unzip/download#0.08#0.08#0.41
+time: package/feeds/packages/xray-core/download#0.08#0.08#0.35
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/passwall_packages/chinadns-ng'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/utils/xz'
+time: package/feeds/packages/xz/download#0.09#0.08#0.36
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/passwall_packages/dns2socks'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/passwall_packages/geoview'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/passwall_packages/ipt2socks'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/net/strongswan'
+time: package/feeds/packages/strongswan/download#0.17#0.10#0.56
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/passwall/luci-app-passwall'
+time: package/feeds/passwall/luci-app-passwall/download#0.09#0.08#0.34
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/firmware/ath11k-firmware'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/feeds/passwall_packages/tcping'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/libs/yaml'
+time: package/feeds/packages/yaml/download#0.12#0.13#0.57
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/firmware/ipq-wifi'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/passwall_packages/chinadns-ng'
+time: package/feeds/passwall_packages/chinadns-ng/download#0.09#0.08#0.35
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/passwall_packages/dns2socks'
+time: package/feeds/passwall_packages/dns2socks/download#0.08#0.07#0.35
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/firmware/wireless-regdb'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/passwall_packages/geoview'
+time: package/feeds/passwall_packages/geoview/download#0.08#0.08#0.36
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/packages/lang/ruby'
+time: package/feeds/packages/ruby/download#0.32#0.14#0.90
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/kernel/gpio-button-hotplug'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/kernel/linux'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/kernel/mac80211'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/passwall_packages/ipt2socks'
+time: package/feeds/passwall_packages/ipt2socks/download#0.08#0.08#0.40
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/kernel/qca-nss-dp'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/feeds/passwall_packages/tcping'
+time: package/feeds/passwall_packages/tcping/download#0.08#0.08#0.35
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/firmware/ath11k-firmware'
+time: package/firmware/ath11k-firmware/download#0.08#0.07#0.35
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/kernel/qca-ssdk'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/elfutils'
+can't open file '/home/runner/work/798x/798x/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq807x/linux-6.6.110/.config' at /home/runner/work/798x/798x/openwrt/scripts/kconfig.pl line 32.
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/firmware/wireless-regdb'
+time: package/firmware/wireless-regdb/download#0.07#0.09#0.32
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/gmp'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/kernel/gpio-button-hotplug'
+time: package/kernel/gpio-button-hotplug/download#0.08#0.09#0.34
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/firmware/ipq-wifi'
+time: package/firmware/ipq-wifi/download#0.10#0.09#0.42
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/jansson'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/libbpf'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/kernel/qca-nss-dp'
+time: package/kernel/qca-nss-dp/download#0.08#0.10#0.41
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/libjson-c'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/kernel/qca-ssdk'
+time: package/kernel/qca-ssdk/download#0.09#0.10#0.40
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/libmnl'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/elfutils'
+time: package/libs/elfutils/download#0.14#0.09#0.52
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/kernel/mac80211'
+time: package/kernel/mac80211/regular/download#0.21#0.13#0.65
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/libnetfilter-conntrack'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/libnfnetlink'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/libbpf'
+time: package/libs/libbpf/download#0.08#0.09#0.36
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/jansson'
+time: package/libs/jansson/download#0.07#0.09#0.37
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/libnftnl'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/libnl'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/gmp'
+time: package/libs/gmp/download#0.13#0.13#0.53
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/libnl-tiny'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/libmnl'
+time: package/libs/libmnl/download#0.07#0.09#0.37
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/libubox'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/libnetfilter-conntrack'
+time: package/libs/libnetfilter-conntrack/download#0.08#0.09#0.36
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/libnfnetlink'
+time: package/libs/libnfnetlink/download#0.08#0.08#0.35
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/libjson-c'
+time: package/libs/libjson-c/download#0.12#0.13#0.57
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/mbedtls'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/ncurses'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/nettle'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/libnl'
+time: package/libs/libnl/download#0.09#0.07#0.36
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/libnftnl'
+time: package/libs/libnftnl/download#0.08#0.09#0.40
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/openssl'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/pcre2'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/libnl-tiny'
+time: package/libs/libnl-tiny/download#0.09#0.07#0.36
+Package/openssl/add-module 1='provider'; 2='legacy'; 3='/usr/lib/ossl-modules' 4=''
+MOD_TYPE='provider'; MOD_NAME='legacy'; MOD_DIR='/usr/lib/ossl-modules' OSSL_PKG='libopenssl-legacy'
+Package/openssl/add-module 1='engine'; 2='afalg'; 3='/usr/lib/engines-3' 4=''
+MOD_TYPE='engine'; MOD_NAME='afalg'; MOD_DIR='/usr/lib/engines-3' OSSL_PKG='libopenssl-afalg'
+Package/openssl/add-module 1='engine'; 2='devcrypto'; 3='/usr/lib/engines-3' 4=''
+MOD_TYPE='engine'; MOD_NAME='devcrypto'; MOD_DIR='/usr/lib/engines-3' OSSL_PKG='libopenssl-devcrypto'
+Package/openssl/add-module 1='engine'; 2='padlock'; 3='/usr/lib/engines-3' 4=''
+MOD_TYPE='engine'; MOD_NAME='padlock'; MOD_DIR='/usr/lib/engines-3' OSSL_PKG='libopenssl-padlock'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/readline'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/nettle'
+time: package/libs/nettle/download#0.10#0.08#0.36
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/toolchain'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/mbedtls'
+time: package/libs/mbedtls/download#0.11#0.08#0.45
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/uclient'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/openssl'
+time: package/libs/openssl/download#0.15#0.08#0.45
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/udebug'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/libubox'
+time: package/libs/libubox/download#0.13#0.13#0.74
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/ustream-ssl'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/ncurses'
+time: package/libs/ncurses/download#0.13#0.14#0.65
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/libs/zlib'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/pcre2'
+time: package/libs/pcre2/download#0.13#0.14#0.61
+make[2]: Nothing to be done for 'download'.
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/config/firewall4'
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/toolchain'
+time: package/libs/toolchain/download#0.09#0.07#0.36
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/readline'
+time: package/libs/readline/download#0.14#0.14#0.59
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/config/netifd'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/config/wifi-scripts'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/uclient'
+time: package/libs/uclient/download#0.08#0.08#0.36
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/ipv6/odhcp6c'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/udebug'
+time: package/libs/udebug/download#0.08#0.09#0.40
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/services/dnsmasq'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/ustream-ssl'
+time: package/libs/ustream-ssl/mbedtls/download#0.09#0.08#0.39
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/services/dropbear'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/libs/zlib'
+time: package/libs/zlib/download#0.10#0.07#0.40
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/services/hostapd'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/config/netifd'
+time: package/network/config/netifd/download#0.10#0.07#0.36
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/config/firewall4'
+time: package/network/config/firewall4/download#0.08#0.09#0.40
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/services/odhcpd'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/config/wifi-scripts'
+time: package/network/config/wifi-scripts/download#0.07#0.08#0.36
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/ipv6/odhcp6c'
+time: package/network/ipv6/odhcp6c/download#0.09#0.07#0.32
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/services/ppp'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/services/uhttpd'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/utils/iproute2'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/services/dnsmasq'
+time: package/network/services/dnsmasq/full/download#0.09#0.08#0.37
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/utils/ipset'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/services/dropbear'
+time: package/network/services/dropbear/download#0.09#0.07#0.35
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/utils/iptables'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/services/odhcpd'
+time: package/network/services/odhcpd/ipv6only/download#0.08#0.09#0.37
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/utils/iw'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/services/uhttpd'
+time: package/network/services/uhttpd/download#0.08#0.09#0.39
+grep: /home/runner/work/798x/798x/openwrt/build_dir/target-aarch64_cortex-a53_musl/linux-qualcommax_ipq807x/linux-6.6.110/.config: No such file or directory
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/services/hostapd'
+time: package/network/services/hostapd/wpad-basic-mbedtls/download#0.13#0.07#0.50
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/utils/iwinfo'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/utils/iproute2'
+time: package/network/utils/iproute2/ipfull/download#0.08#0.11#0.43
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/utils/nftables'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/utils/iproute2'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/services/ppp'
+time: package/network/services/ppp/default/download#0.10#0.09#0.49
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/utils/resolveip'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/utils/ipset'
+time: package/network/utils/ipset/download#0.09#0.09#0.44
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/utils/iptables'
+time: package/network/utils/iptables/download#0.10#0.09#0.41
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/network/utils/wireguard-tools'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/system/ca-certificates'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/utils/iw'
+time: package/network/utils/iw/tiny/download#0.08#0.08#0.37
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/system/fstools'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/utils/iwinfo'
+time: package/network/utils/iwinfo/download#0.08#0.09#0.38
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/system/fwtool'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/utils/resolveip'
+time: package/network/utils/resolveip/download#0.08#0.08#0.34
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/utils/nftables'
+time: package/network/utils/nftables/json/download#0.08#0.09#0.43
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/system/mtd'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/utils/iproute2'
+time: package/network/utils/iproute2/tcfull/download#0.10#0.08#0.44
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/system/openwrt-keyring'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/system/opkg'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/kernel/linux'
+time: package/kernel/linux/download#1.87#0.09#3.20
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/system/procd'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/network/utils/wireguard-tools'
+time: package/network/utils/wireguard-tools/download#0.07#0.09#0.34
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/system/ca-certificates'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/system/rpcd'
+time: package/system/ca-certificates/download#0.09#0.07#0.35
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/system/ubox'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/system/fstools'
+time: package/system/fstools/download#0.08#0.09#0.36
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/system/ubus'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/system/openwrt-keyring'
+time: package/system/openwrt-keyring/download#0.08#0.08#0.35
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/system/mtd'
+time: package/system/mtd/download#0.08#0.09#0.37
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/system/uci'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/system/urandom-seed'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/system/procd'
+time: package/system/procd/default/download#0.07#0.08#0.33
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/system/urngd'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/system/fwtool'
+time: package/system/fwtool/download#0.13#0.13#0.58
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/system/rpcd'
+time: package/system/rpcd/download#0.08#0.09#0.37
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/system/usign'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/system/ubox'
+time: package/system/ubox/download#0.08#0.08#0.36
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/utils/busybox'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/utils/bzip2'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/system/urandom-seed'
+time: package/system/urandom-seed/download#0.08#0.07#0.27
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/system/opkg'
+time: package/system/opkg/download#0.13#0.14#0.62
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/system/ubus'
+time: package/system/ubus/download#0.07#0.09#0.39
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/utils/jsonfilter'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/utils/e2fsprogs'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/utils/lua'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/system/uci'
+time: package/system/uci/download#0.08#0.08#0.36
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/utils/mtd-utils'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/system/urngd'
+time: package/system/urngd/download#0.09#0.08#0.36
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/utils/px5g-mbedtls'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/utils/busybox'
+time: package/utils/busybox/default/download#0.09#0.07#0.34
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/utils/ucode'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/utils/jsonfilter'
+time: package/utils/jsonfilter/download#0.08#0.08#0.35
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/utils/util-linux'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/utils/bzip2'
+time: package/utils/bzip2/download#0.12#0.15#0.52
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/utils/mtd-utils'
+time: package/utils/mtd-utils/download#0.08#0.09#0.31
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/system/usign'
+time: package/system/usign/download#0.14#0.12#0.56
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/utils/px5g-mbedtls'
+time: package/utils/px5g-mbedtls/mbedtls/download#0.07#0.08#0.28
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/package/utils/px5g-mbedtls'
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/utils/e2fsprogs'
+time: package/utils/e2fsprogs/download#0.14#0.11#0.52
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/utils/lua'
+time: package/utils/lua/download#0.11#0.14#0.51
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/utils/ucode'
+time: package/utils/ucode/download#0.11#0.15#0.36
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/utils/px5g-mbedtls'
+time: package/utils/px5g-mbedtls/standalone/download#0.07#0.07#0.15
+make[2]: Nothing to be done for 'download'.
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/package/utils/util-linux'
+time: package/utils/util-linux/download#0.13#0.08#0.26
+make[1]: Leaving directory '/home/runner/work/798x/798x/openwrt'
+make[1]: Entering directory '/home/runner/work/798x/798x/openwrt'
+make[2]: Entering directory '/home/runner/work/798x/798x/openwrt/target/linux'
+make[3]: Entering directory '/home/runner/work/798x/798x/openwrt/target/linux/qualcommax'
+make[3]: Nothing to be done for 'download'.
+make[3]: Leaving directory '/home/runner/work/798x/798x/openwrt/target/linux/qualcommax'
+make[2]: Leaving directory '/home/runner/work/798x/798x/openwrt/target/linux'
+time: target/linux/download#0.03#0.04#0.07
+make[1]: Leaving directory '/home/runner/work/798x/798x/openwrt'

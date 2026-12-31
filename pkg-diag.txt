@@ -1,0 +1,187 @@
+=== tmp listing ===
+total 78236
+drwxr-xr-x   4 runner runner    12288 Dec 31 19:10 .
+drwxr-xr-x  23 runner runner     4096 Dec 31 19:07 ..
+-rw-r--r--   1 runner runner        0 Dec 31 19:08 .build
+-rw-r--r--   1 runner runner   300222 Dec 31 19:08 .config
+-rw-r--r--   1 runner runner     1781 Dec 31 19:08 .config-feeds.in
+-rw-r--r--   1 runner runner  4599143 Dec 31 18:24 .config-package.in
+-rw-r--r--   1 runner runner 27007568 Dec 31 18:24 .config-target.in
+-rw-r--r--   1 runner runner   285785 Dec 31 18:52 .diffconfig.stage1
+-rw-r--r--   1 runner runner   300527 Dec 31 18:52 .diffconfig.stage2
+-rw-r--r--   1 runner runner   256736 Dec 31 18:24 .kconfig-airoha
+-rw-r--r--   1 runner runner   262946 Dec 31 18:24 .kconfig-airoha_an7581
+-rw-r--r--   1 runner runner   261252 Dec 31 18:24 .kconfig-airoha_en7523
+-rw-r--r--   1 runner runner   261254 Dec 31 18:24 .kconfig-apm821xx
+-rw-r--r--   1 runner runner   261431 Dec 31 18:24 .kconfig-apm821xx_nand
+-rw-r--r--   1 runner runner   261548 Dec 31 18:24 .kconfig-apm821xx_sata
+-rw-r--r--   1 runner runner   260172 Dec 31 18:24 .kconfig-archs38
+-rw-r--r--   1 runner runner   260172 Dec 31 18:24 .kconfig-archs38_generic
+-rw-r--r--   1 runner runner   262230 Dec 31 18:24 .kconfig-armsr
+-rw-r--r--   1 runner runner   263738 Dec 31 18:24 .kconfig-armsr_armv7
+-rw-r--r--   1 runner runner   276918 Dec 31 18:24 .kconfig-armsr_armv8
+-rw-r--r--   1 runner runner   256736 Dec 31 18:24 .kconfig-at91
+-rw-r--r--   1 runner runner   261380 Dec 31 18:24 .kconfig-at91_sam9x
+-rw-r--r--   1 runner runner   262916 Dec 31 18:24 .kconfig-at91_sama5
+-rw-r--r--   1 runner runner   262607 Dec 31 18:24 .kconfig-at91_sama7
+-rw-r--r--   1 runner runner   260238 Dec 31 18:24 .kconfig-ath79
+-rw-r--r--   1 runner runner   260080 Dec 31 18:24 .kconfig-ath79_generic
+-rw-r--r--   1 runner runner   260459 Dec 31 18:24 .kconfig-ath79_mikrotik
+-rw-r--r--   1 runner runner   260412 Dec 31 18:24 .kconfig-ath79_nand
+-rw-r--r--   1 runner runner   260208 Dec 31 18:24 .kconfig-ath79_tiny
+=== find config-package.in ===
+/home/runner/work/798x/798x/openwrt/tmp/.config-package.in
+=== grep passwall/openclash in tmp/.config-package.in ===
+59551:	config PACKAGE_luci-app-openclash
+59552:		tristate "luci-app-openclash................................ LuCI support for clash"
+59553:		default y if DEFAULT_luci-app-openclash
+59571:		default y if PACKAGE_luci-app-openclash
+59574:		default y if PACKAGE_luci-app-openclash
+59666:	config PACKAGE_luci-app-passwall
+59667:		tristate "luci-app-passwall.............................. LuCI support for PassWall"
+59668:		default y if DEFAULT_luci-app-passwall
+59696:		depends on PACKAGE_luci-app-passwall
+59698:	config PACKAGE_luci-app-passwall_Iptables_Transparent_Proxy
+59712:	config PACKAGE_luci-app-passwall_Nftables_Transparent_Proxy
+59723:	config PACKAGE_luci-app-passwall_INCLUDE_Geoview
+59728:	config PACKAGE_luci-app-passwall_INCLUDE_SmartDNS
+59733:	config PACKAGE_luci-app-passwall_INCLUDE_Haproxy
+59738:	config PACKAGE_luci-app-passwall_INCLUDE_Hysteria
+59743:	config PACKAGE_luci-app-passwall_INCLUDE_NaiveProxy
+59749:	config PACKAGE_luci-app-passwall_INCLUDE_Shadowsocks_Rust_Client
+59755:	config PACKAGE_luci-app-passwall_INCLUDE_Shadowsocks_Rust_Server
+59761:	config PACKAGE_luci-app-passwall_INCLUDE_ShadowsocksR_Libev_Client
+59767:	config PACKAGE_luci-app-passwall_INCLUDE_ShadowsocksR_Libev_Server
+59772:	config PACKAGE_luci-app-passwall_INCLUDE_Shadow_TLS
+59778:	config PACKAGE_luci-app-passwall_INCLUDE_Simple_Obfs
+59783:	config PACKAGE_luci-app-passwall_INCLUDE_SingBox
+59788:	config PACKAGE_luci-app-passwall_INCLUDE_V2ray_Geodata
+59794:	config PACKAGE_luci-app-passwall_INCLUDE_V2ray_Plugin
+59799:	config PACKAGE_luci-app-passwall_INCLUDE_Xray
+59805:	config PACKAGE_luci-app-passwall_INCLUDE_Xray_Plugin
+79949:		depends on PACKAGE_luci-app-passwall
+79951:		 Translation for luci-app-passwall - 简体中文 (Simplified Chinese)
+79958:		depends on PACKAGE_luci-app-passwall
+=== context passwall ===
+59664-		 LuCI Support for PageKite
+59665-
+59666:	config PACKAGE_luci-app-passwall
+59667-		tristate "luci-app-passwall.............................. LuCI support for PassWall"
+59668-		default y if DEFAULT_luci-app-passwall
+59669-		default m if ALL
+59670-		depends on !(PACKAGE_dnsmasq_full_nftset && IPV6) || IPV6
+59671-		depends on (aarch64||arm||i386||mips||mipsel||mips64||mips64el||x86_64||riscv64)
+59672-		select PACKAGE_chinadns-ng
+59673-		select PACKAGE_coreutils
+59674-		select PACKAGE_coreutils-base64
+59675-		select PACKAGE_coreutils-nohup
+59676-		select PACKAGE_coreutils-timeout
+59677-		select PACKAGE_curl
+59678-		select PACKAGE_dns2socks
+59679-		select PACKAGE_dnsmasq-full
+59680-		select PACKAGE_ip-full
+59681-		select PACKAGE_libc
+59682-		select PACKAGE_libuci-lua
+59683-		select PACKAGE_lua
+59684-		select PACKAGE_luci-compat
+59685-		select PACKAGE_luci-lib-jsonc
+59686-		select PACKAGE_luci-lua-runtime
+59687-		select PACKAGE_lyaml
+59688-		select PACKAGE_microsocks
+59689-		select PACKAGE_resolveip
+59690-		select PACKAGE_tcping
+59691-		help
+--
+59694-
+59695-	menu "Configuration"
+59696:		depends on PACKAGE_luci-app-passwall
+59697-	
+59698:	config PACKAGE_luci-app-passwall_Iptables_Transparent_Proxy
+59699-		bool "Iptables Transparent Proxy"
+59700-		select PACKAGE_ipset
+59701-		select PACKAGE_ipt2socks
+59702-		select PACKAGE_iptables
+59703-		select PACKAGE_iptables-zz-legacy
+59704-		select PACKAGE_iptables-mod-conntrack-extra
+59705-		select PACKAGE_iptables-mod-extra
+59706-		select PACKAGE_iptables-mod-iprange
+59707-		select PACKAGE_iptables-mod-socket
+59708-		select PACKAGE_iptables-mod-tproxy
+59709-		select PACKAGE_kmod-ipt-nat
+59710-		default y if ! PACKAGE_firewall4
+59711-	
+59712:	config PACKAGE_luci-app-passwall_Nftables_Transparent_Proxy
+59713-		bool "Nftables Transparent Proxy"
+59714-		select PACKAGE_ipt2socks
+59715-		select PACKAGE_nftables
+59716-		select PACKAGE_kmod-nft-socket
+59717-		select PACKAGE_kmod-nft-tproxy
+59718-		select PACKAGE_kmod-nft-nat
+59719-		select PACKAGE_kmod-nf-reject
+59720-		select PACKAGE_kmod-nf-reject6
+59721-		default y if PACKAGE_firewall4
+59722-	
+59723:	config PACKAGE_luci-app-passwall_INCLUDE_Geoview
+59724-		bool "Include Geoview"
+59725-		select PACKAGE_geoview
+59726-		default y if aarch64||arm||i386||x86_64
+59727-	
+59728:	config PACKAGE_luci-app-passwall_INCLUDE_SmartDNS
+59729-		bool "Include SmartDNS"
+59730-		select PACKAGE_smartdns
+59731-		default y if aarch64||arm||i386||x86_64
+59732-	
+59733:	config PACKAGE_luci-app-passwall_INCLUDE_Haproxy
+59734-		bool "Include Haproxy"
+=== context openclash ===
+59549-		 LuCI support for omcproxy
+59550-
+59551:	config PACKAGE_luci-app-openclash
+59552-		tristate "luci-app-openclash................................ LuCI support for clash"
+59553-		default y if DEFAULT_luci-app-openclash
+59554-		default m if ALL
+59555-		depends on !(PACKAGE_dnsmasq_full_nftset && IPV6) || IPV6
+59556-		select PACKAGE_bash
+59557-		select PACKAGE_ca-bundle
+59558-		select PACKAGE_curl
+59559-		select PACKAGE_dnsmasq-full
+59560-		select PACKAGE_ip-full
+59561-		select PACKAGE_kmod-tun
+59562-		select PACKAGE_libc
+59563-		select PACKAGE_ruby
+59564-		select PACKAGE_ruby-yaml
+59565-		select PACKAGE_unzip
+59566-		help
+59567-		 A LuCI support for clash
+59568-
+59569-
+59570-		config PACKAGE_kmod-inet-diag
+59571:		default y if PACKAGE_luci-app-openclash
+59572-	
+59573-		config PACKAGE_luci-compat
+59574:		default y if PACKAGE_luci-app-openclash
+59575-	
+59576-		config PACKAGE_kmod-nft-tproxy
+59577-		default y if PACKAGE_firewall4
+59578-	
+59579-		config PACKAGE_kmod-ipt-nat
+59580-		default y if ! PACKAGE_firewall4
+59581-	
+59582-		config PACKAGE_iptables-mod-tproxy
+59583-		default y if ! PACKAGE_firewall4
+59584-	
+59585-		config PACKAGE_iptables-mod-extra
+59586-		default y if ! PACKAGE_firewall4
+59587-	
+59588-		config PACKAGE_dnsmasq_full_ipset
+59589-		default y if ! PACKAGE_firewall4
+59590-	
+59591-		config PACKAGE_dnsmasq_full_nftset
+59592-		default y if PACKAGE_firewall4
+59593-	
+59594-		config PACKAGE_ipset
+59595-		default y if ! PACKAGE_firewall4
+59596-
+59597-	config PACKAGE_luci-app-openlist
+59598-		tristate "luci-app-openlist.................................. LuCI app for OpenList"
+59599-		default y if DEFAULT_luci-app-openlist
